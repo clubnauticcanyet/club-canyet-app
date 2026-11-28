@@ -1,0 +1,5793 @@
+<!DOCTYPE html>
+
+<html lang="ca">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+   content="width=device-width, initial-scale=1.0">
+
+<title>Club Nàutic Canyet · Rosamar · Costa Brava</title>
+<meta name="theme-color" content="#061d2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<meta name="description" content="Club Nàutic Canyet · Rosamar · Costa Brava. Mar, natura, activitats i comunitat.">
+
+<style>
+
+/* =========================================================
+   CLUB NÀUTIC CANYET
+   ROSAMAR · COSTA BRAVA
+   INDEX COMPLETO · 2026
+   ========================================================= */
+
+
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        Montserrat,
+        Arial,
+        sans-serif;
+
+    background: #061d2b;
+    color: #fff;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    min-height: 125px;
+
+    padding: 25px 42px;
+
+    display: flex;
+    align-items: flex-start;
+
+    z-index: 50;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(2,18,29,.78),
+            rgba(2,18,29,0)
+        );
+}
+
+
+/* LOGO */
+
+.logo {
+    width: 185px;
+    display: block;
+}
+
+.logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* MENU */
+
+.navigation {
+
+    display: flex;
+    align-items: center;
+
+    gap: 27px;
+
+    margin-left: auto;
+    margin-right: 25px;
+
+    padding-top: 14px;
+}
+
+.navigation a {
+
+    position: relative;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 1.2px;
+
+    white-space: nowrap;
+
+    color: rgba(255,255,255,.94);
+
+    transition: .3s ease;
+}
+
+.navigation a:hover {
+    color: #e4b63d;
+}
+
+.navigation a.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: -11px;
+
+    height: 2px;
+
+    background: #d9aa39;
+}
+
+
+/* IDIOMAS */
+
+.language-selector {
+
+    position: absolute;
+
+    top: 15px;
+    right: 42px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    z-index: 60;
+}
+
+.language-selector button {
+
+    border: 0;
+    background: transparent;
+
+    color: rgba(255,255,255,.6);
+
+    cursor: pointer;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    padding: 2px;
+
+    transition: .25s ease;
+}
+
+.language-selector button:hover,
+.language-selector button.lang-active {
+    color: #e4b63d;
+}
+
+.language-selector span {
+    color: rgba(255,255,255,.35);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    min-height: 640px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background-image:
+        url("images/615FFDF4-5258-49DB-9107-8C424C19EF22.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-overlay {
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3,20,31,.82),
+            rgba(3,20,31,.48) 32%,
+            rgba(3,20,31,.08) 70%,
+            rgba(3,20,31,.20)
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(2,17,27,.18),
+            rgba(2,17,27,0) 50%,
+            rgba(2,17,27,.62)
+        );
+}
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    width: min(680px,55%);
+
+    margin-left: 7%;
+
+    transform: translateY(28px);
+}
+
+.hero-kicker {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    color: #e2b43b;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(48px,5vw,78px);
+
+    line-height: 1.04;
+
+    font-weight: 400;
+
+    letter-spacing: -1.5px;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 5px 25px rgba(0,0,0,.35);
+}
+
+.hero-content::after {
+
+    content: "";
+
+    display: block;
+
+    width: 75px;
+    height: 3px;
+
+    margin-top: 28px;
+    margin-bottom: 23px;
+
+    background: #e1b13a;
+}
+
+.hero-content > p {
+
+    max-width: 520px;
+
+    margin-bottom: 25px;
+
+    color: rgba(255,255,255,.92);
+
+    font-size: 17px;
+
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   QUICK LINKS
+   ========================================================= */
+
+.quick-links {
+
+    position: absolute;
+
+    z-index: 15;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 150px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    background:
+        rgba(3,24,38,.38);
+
+    border-top:
+        1px solid rgba(255,255,255,.22);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.quick-link {
+
+    position: relative;
+
+    min-width: 0;
+    height: 150px;
+
+    padding: 18px 22px 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    border-right:
+        1px solid rgba(255,255,255,.18);
+
+    transition:
+        background .35s ease,
+        transform .35s ease;
+}
+
+.quick-link:last-child {
+    border-right: 0;
+}
+
+.quick-link:hover {
+    background: rgba(255,255,255,.07);
+}
+
+.quick-icon {
+
+    margin-bottom: 9px;
+
+    color: #e1b13a;
+
+    font-size: 23px;
+
+    line-height: 1;
+}
+
+.quick-link h3 {
+
+    margin-bottom: 5px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.quick-link p {
+
+    max-width: 180px;
+
+    color: rgba(255,255,255,.72);
+
+    font-size: 10px;
+
+    line-height: 1.55;
+}
+
+.quick-arrow {
+
+    position: absolute;
+
+    right: 25px;
+    bottom: 20px;
+
+    color: #e1b13a;
+
+    font-size: 21px;
+
+    transition: transform .3s ease;
+}
+
+.quick-link:hover .quick-arrow {
+    transform: translateX(6px);
+}
+
+
+/* =========================================================
+   SECCIONES GENERALES
+   ========================================================= */
+
+.section {
+
+    position: relative;
+
+    padding:
+        110px
+        7%;
+}
+
+.section-light {
+
+    background: #f4f1ea;
+
+    color: #092233;
+}
+
+.section-dark {
+
+    background: #061d2b;
+
+    color: #fff;
+}
+
+.container {
+
+    width: min(1180px,100%);
+
+    margin: 0 auto;
+}
+
+.section-kicker {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    color: #b48a28;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.section h2 {
+
+    max-width: 850px;
+
+    margin-bottom: 25px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(40px,4.5vw,64px);
+
+    line-height: 1.08;
+
+    font-weight: 400;
+}
+
+.section > .container > p {
+
+    max-width: 760px;
+
+    margin-bottom: 18px;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   CARDS GENERALES
+   ========================================================= */
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 1px;
+
+    margin-top: 50px;
+
+    background:
+        rgba(255,255,255,.13);
+}
+
+.card {
+
+    position: relative;
+
+    padding: 34px;
+
+    min-height: 220px;
+
+    background: #092536;
+
+    transition:
+        transform .35s ease,
+        background .35s ease;
+}
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+    background: #0c3043;
+}
+
+.card h3 {
+
+    margin-bottom: 17px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 27px;
+
+    font-weight: 400;
+}
+
+.card p {
+
+    color: rgba(255,255,255,.74);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   NÁUTICA
+   ========================================================= */
+
+.nautica-price {
+
+    margin:
+        18px
+        0
+        12px;
+
+    color: #e1b13a;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 42px;
+
+    line-height: 1;
+}
+
+.nautica-note {
+
+    color: rgba(255,255,255,.55) !important;
+
+    font-size: 12px !important;
+}
+
+
+/* TARIFAS */
+
+.tariff-area {
+
+    margin-top: 55px;
+
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.018)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.12);
+}
+
+.tariff-area > h3 {
+
+    margin-bottom: 8px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 30px;
+
+    font-weight: 400;
+}
+
+.tariff-intro {
+
+    color:
+        rgba(255,255,255,.58);
+
+    font-size: 12px !important;
+
+    margin-bottom: 35px !important;
+}
+
+.tariff-block {
+
+    margin-top: 30px;
+}
+
+.tariff-block h4 {
+
+    margin-bottom: 12px;
+
+    color: #e1b13a;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    letter-spacing: .5px;
+}
+
+.tariff-subtitle {
+
+    color:
+        rgba(255,255,255,.5);
+
+    font-size: 12px;
+
+    margin-bottom: 12px;
+}
+
+.tariff-table-wrap {
+
+    overflow-x: auto;
+}
+
+.tariff-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 12px;
+}
+
+.tariff-table th {
+
+    padding:
+        13px
+        12px;
+
+    text-align: left;
+
+    color:
+        rgba(255,255,255,.48);
+
+    font-size: 9px;
+
+    letter-spacing: 1.3px;
+
+    text-transform: uppercase;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.13);
+}
+
+.tariff-table td {
+
+    padding:
+        15px
+        12px;
+
+    color:
+        rgba(255,255,255,.76);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.07);
+}
+
+.tariff-table td strong {
+
+    color: #fff;
+
+    font-size: 13px;
+}
+
+.tariff-note {
+
+    margin-top: 13px;
+
+    color:
+        rgba(255,255,255,.45);
+
+    font-size: 10px !important;
+
+    line-height: 1.6 !important;
+}
+
+
+/* =========================================================
+   ACTIVIDADES
+   ========================================================= */
+
+.activity-section {
+
+    background:
+        linear-gradient(
+            135deg,
+            #f4f1ea,
+            #e9e5dc
+        );
+}
+
+.activity-intro {
+
+    max-width: 650px !important;
+
+    color: #455563;
+}
+
+.activity-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap: 25px;
+
+    margin-top: 50px;
+}
+
+.activity-card {
+
+    position: relative;
+
+    min-height: 580px;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    background: #071e2d;
+
+    border:
+        1px solid rgba(9,34,51,.10);
+
+    box-shadow:
+        0 25px 60px rgba(5,25,37,.16);
+}
+
+.activity-card:hover {
+
+    transform:
+        translateY(-7px);
+}
+
+.activity-card-image {
+
+    width: 100%;
+    height: 330px;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform .7s ease;
+}
+
+.activity-card:hover
+.activity-card-image {
+
+    transform: scale(1.045);
+}
+
+.activity-card-content {
+
+    position: relative;
+
+    padding: 30px 32px 35px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #092536,
+            #061d2b
+        );
+}
+
+.activity-number {
+
+    position: absolute;
+
+    top: -27px;
+    right: 27px;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e1b13a;
+
+    color: #071d2a;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.25);
+}
+
+.activity-card h3 {
+
+    margin-bottom: 13px;
+
+    color: #fff;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 30px;
+
+    line-height: 1.1;
+}
+
+.activity-card p {
+
+    margin-bottom: 22px;
+
+    color:
+        rgba(255,255,255,.72);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.activity-meta {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap: 12px;
+}
+
+.activity-meta-item {
+
+    padding:
+        12px
+        14px;
+
+    background:
+        rgba(255,255,255,.045);
+
+    border-left:
+        2px solid #d9aa39;
+}
+
+.activity-meta-item span {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color:
+        rgba(255,255,255,.43);
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+.activity-meta-item strong {
+
+    color: #fff;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   HISTORIA CANYET
+   ========================================================= */
+
+.section-image {
+
+    position: relative;
+
+    min-height: 780px;
+
+    display: flex;
+    align-items: center;
+
+    color: #fff;
+
+    background-image:
+        url("images/pontets-canyet-mejorada.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+}
+
+.section-image-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3,20,31,.88) 0%,
+            rgba(3,20,31,.68) 35%,
+            rgba(3,20,31,.30) 70%,
+            rgba(3,20,31,.35) 100%
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(3,20,31,.18),
+            rgba(3,20,31,.55)
+        );
+}
+
+.section-image-content {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.canyet-story {
+
+    max-width: 880px;
+
+    padding:
+        70px
+        0;
+}
+
+.canyet-story h2 {
+
+    max-width: 800px;
+
+    margin-bottom: 35px;
+}
+
+.canyet-story p {
+
+    max-width: 790px;
+
+    margin-bottom: 17px;
+
+    color:
+        rgba(255,255,255,.88);
+
+    font-size: 14px;
+
+    line-height: 1.72;
+}
+
+.canyet-story p strong {
+
+    color: #e1b13a;
+
+    font-weight: 600;
+}
+
+.canyet-story::after {
+
+    content: "";
+
+    display: block;
+
+    width: 70px;
+    height: 3px;
+
+    margin-top: 28px;
+
+    background: #e1b13a;
+}
+
+
+
+/* =========================================================
+   FOTOGRAFÍAS INTEGRADAS EN LA HISTORIA
+   ========================================================= */
+
+.canyet-history-photo {
+    margin: 24px 0 4px;
+    position: relative;
+    overflow: hidden;
+    background: #041520;
+    border: 1px solid rgba(255,255,255,.10);
+    cursor: zoom-in;
+}
+
+.canyet-history-photo img {
+    display: block;
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+}
+
+.canyet-history-photo figcaption {
+    padding: 10px 14px 12px;
+    color: rgba(255,255,255,.62);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.canyet-history-photo-row {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.canyet-history-photo-row .canyet-history-photo {
+    margin: 0;
+}
+
+@media (max-width:700px) {
+    .canyet-history-photo-row {
+        grid-template-columns: 1fr;
+    }
+
+    .canyet-history-photo img {
+        max-height: 340px;
+    }
+}
+
+
+/* =========================================================
+   HISTORIA CANYET · GALERIA HISTÒRICA
+   ========================================================= */
+
+.canyet-history-intro {
+    max-width: 820px;
+    margin-top: 34px;
+    margin-bottom: 42px;
+}
+
+.canyet-history-intro p {
+    max-width: 790px;
+    margin-bottom: 18px;
+    color: rgba(255,255,255,.82);
+    font-size: 15px;
+    line-height: 1.78;
+}
+
+.canyet-history-intro p strong {
+    color: #e1b13a;
+    font-weight: 600;
+}
+
+.canyet-history-divider {
+    width: 70px;
+    height: 3px;
+    margin: 28px 0 42px;
+    background: #e1b13a;
+}
+
+.canyet-timeline {
+    display: grid;
+    gap: 1px;
+    margin-top: 48px;
+    background: rgba(255,255,255,.12);
+}
+
+.canyet-timeline-item {
+    display: grid;
+    grid-template-columns: minmax(180px,.55fr) minmax(0,1.45fr);
+    gap: 0;
+    background: rgba(4,28,43,.78);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.canyet-timeline-item:last-child {
+    border-bottom: 0;
+}
+
+.canyet-timeline-label {
+    padding: 34px 30px;
+    border-right: 1px solid rgba(225,177,58,.18);
+    background: rgba(255,255,255,.025);
+}
+
+.canyet-timeline-label span {
+    display: block;
+    margin-bottom: 10px;
+    color: #e1b13a;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.canyet-timeline-label h3 {
+    margin: 0;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    line-height: 1.12;
+    font-weight: 400;
+}
+
+.canyet-timeline-content {
+    padding: 34px 36px;
+}
+
+.canyet-timeline-content p {
+    max-width: none;
+    margin: 0 0 14px;
+    color: rgba(255,255,255,.76);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.canyet-timeline-content p:last-child {
+    margin-bottom: 0;
+}
+
+.canyet-history-gallery {
+    margin-top: 72px;
+}
+
+.canyet-gallery-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.canyet-gallery-heading h3 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.canyet-gallery-heading p {
+    max-width: 500px;
+    margin: 0;
+    color: rgba(255,255,255,.52);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.canyet-gallery {
+    display: grid;
+    grid-template-columns: repeat(12,1fr);
+    gap: 10px;
+}
+
+.canyet-gallery-card {
+    position: relative;
+    min-height: 270px;
+    overflow: hidden;
+    grid-column: span 4;
+    background: #041520;
+    border: 1px solid rgba(255,255,255,.08);
+    cursor: zoom-in;
+}
+
+.canyet-gallery-card:nth-child(1),
+.canyet-gallery-card:nth-child(6),
+.canyet-gallery-card:nth-child(11) {
+    grid-column: span 8;
+}
+
+.canyet-gallery-card:nth-child(1) {
+    min-height: 420px;
+}
+
+.canyet-gallery-card:nth-child(6),
+.canyet-gallery-card:nth-child(11) {
+    min-height: 360px;
+}
+
+.canyet-gallery-card img {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    display: block;
+    object-fit: cover;
+    filter: saturate(.82) contrast(1.03);
+    transition: transform .7s ease, filter .5s ease;
+}
+
+.canyet-gallery-card:hover img {
+    transform: scale(1.045);
+    filter: saturate(.95) contrast(1.04);
+}
+
+.canyet-gallery-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 52px 20px 18px;
+    background: linear-gradient(to top, rgba(2,14,23,.94), rgba(2,14,23,0));
+    pointer-events: none;
+}
+
+.canyet-gallery-caption strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.canyet-gallery-caption span {
+    display: block;
+    color: rgba(255,255,255,.62);
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.canyet-gallery-note {
+    margin-top: 18px !important;
+    color: rgba(255,255,255,.38) !important;
+    font-size: 9px !important;
+    line-height: 1.6 !important;
+}
+
+.canyet-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+    background: rgba(1,10,16,.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.canyet-lightbox.is-open {
+    display: flex;
+}
+
+.canyet-lightbox-image {
+    max-width: min(94vw, 1500px);
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 30px 90px rgba(0,0,0,.55);
+}
+
+.canyet-lightbox-close {
+    position: fixed;
+    top: 22px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.06);
+    color: #fff;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.canyet-lightbox-caption {
+    position: fixed;
+    left: 35px;
+    right: 35px;
+    bottom: 20px;
+    text-align: center;
+    color: rgba(255,255,255,.72);
+    font-size: 11px;
+    letter-spacing: .3px;
+}
+
+@media (max-width:900px) {
+    .canyet-timeline-item {
+        grid-template-columns: 1fr;
+    }
+
+    .canyet-timeline-label {
+        border-right: 0;
+        border-bottom: 1px solid rgba(225,177,58,.15);
+    }
+
+    .canyet-gallery-card,
+    .canyet-gallery-card:nth-child(1),
+    .canyet-gallery-card:nth-child(6),
+    .canyet-gallery-card:nth-child(11) {
+        grid-column: span 6;
+        min-height: 300px;
+    }
+}
+
+@media (max-width:600px) {
+    .canyet-history-intro {
+        margin-top: 25px;
+        margin-bottom: 30px;
+    }
+
+    .canyet-history-intro p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .canyet-timeline {
+        margin-top: 35px;
+    }
+
+    .canyet-timeline-label,
+    .canyet-timeline-content {
+        padding: 25px 22px;
+    }
+
+    .canyet-timeline-label h3 {
+        font-size: 24px;
+    }
+
+    .canyet-gallery-heading {
+        display: block;
+    }
+
+    .canyet-gallery-heading h3 {
+        font-size: 31px;
+        margin-bottom: 12px;
+    }
+
+    .canyet-gallery-card,
+    .canyet-gallery-card:nth-child(1),
+    .canyet-gallery-card:nth-child(6),
+    .canyet-gallery-card:nth-child(11) {
+        grid-column: span 12;
+        min-height: 260px;
+    }
+
+    .canyet-gallery-card:nth-child(1) {
+        min-height: 390px;
+    }
+
+    .canyet-lightbox {
+        padding: 18px;
+    }
+
+    .canyet-lightbox-close {
+        top: 13px;
+        right: 13px;
+    }
+
+    .canyet-lightbox-caption {
+        left: 18px;
+        right: 18px;
+        bottom: 12px;
+    }
+}
+
+
+/* =========================================================
+   MAR I TEMPS
+   ========================================================= */
+
+.marine-section {
+
+    position: relative;
+
+    padding:
+        110px
+        7%;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #041824,
+            #082b3d 50%,
+            #061d2b
+        );
+}
+
+.marine-section::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 80% 15%,
+            rgba(225,177,58,.09),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 15% 85%,
+            rgba(65,170,200,.09),
+            transparent 35%
+        );
+
+    pointer-events: none;
+}
+
+.marine-section .container {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.marine-section h2 {
+
+    margin-bottom: 18px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(42px,5vw,68px);
+
+    font-weight: 400;
+}
+
+.marine-intro {
+
+    max-width: 650px;
+
+    color:
+        rgba(255,255,255,.70);
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+.marine-location {
+
+    display: inline-flex;
+
+    margin:
+        20px
+        0
+        45px;
+
+    padding:
+        10px
+        15px;
+
+    border:
+        1px solid rgba(225,177,58,.42);
+
+    background:
+        rgba(255,255,255,.035);
+
+    color:
+        rgba(255,255,255,.78);
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* DASHBOARD */
+
+.marine-dashboard {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap: 1px;
+
+    background:
+        rgba(255,255,255,.13);
+
+    border:
+        1px solid rgba(255,255,255,.10);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.20);
+}
+
+.marine-card {
+
+    position: relative;
+
+    min-height: 250px;
+
+    padding:
+        30px;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        rgba(3,25,38,.78);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    transition:
+        transform .3s ease,
+        background .3s ease;
+}
+
+.marine-card:hover {
+
+    transform:
+        translateY(-5px);
+
+    background:
+        rgba(8,43,61,.95);
+}
+
+.marine-icon {
+
+    margin-bottom: 25px;
+
+    font-size: 27px;
+}
+
+.marine-label {
+
+    margin-bottom: 13px;
+
+    color:
+        rgba(255,255,255,.48);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.marine-card strong {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 48px;
+
+    font-weight: 400;
+
+    line-height: 1;
+}
+
+.marine-card small {
+
+    margin-top: 9px;
+
+    color: #e1b13a;
+
+    font-size: 11px;
+}
+
+
+/* ACTUALIZACIÓN */
+
+.marine-update {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 22px;
+
+    color:
+        rgba(255,255,255,.42);
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+.marine-update > span:first-child {
+    color: #67bd7e;
+}
+
+
+/* INFO EXTRA */
+
+.marine-extra-info {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 1px;
+
+    margin-top: 28px;
+
+    background:
+        rgba(255,255,255,.10);
+}
+
+.marine-extra-item {
+
+    padding:
+        20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    background:
+        rgba(255,255,255,.025);
+}
+
+.marine-extra-item > span {
+
+    font-size: 20px;
+}
+
+.marine-extra-item small {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color:
+        rgba(255,255,255,.40);
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+.marine-extra-item strong {
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+
+
+/* =========================================================
+   RECOMANACIÓ DE FONDEIG
+   ========================================================= */
+
+/* =========================================================
+   ON FONDEJAR AVUI?
+   ========================================================= */
+
+.anchorage-section {
+
+    margin-top: 58px;
+
+    padding-top: 46px;
+
+    border-top:
+        1px solid rgba(255,255,255,.13);
+}
+
+.anchorage-header {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 25px;
+}
+
+.anchorage-header h3 {
+
+    margin-top: 7px;
+
+    color: #ffffff;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 34px;
+
+    font-weight: 400;
+}
+
+.anchorage-header p {
+
+    max-width: 650px;
+
+    margin-top: 8px;
+
+    color: rgba(255,255,255,.58);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.anchorage-live {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 12px;
+
+    border:
+        1px solid rgba(225,177,58,.32);
+
+    color: rgba(255,255,255,.65);
+
+    font-size: 9px;
+
+    letter-spacing: 1.4px;
+
+    white-space: nowrap;
+}
+
+.anchorage-live span:first-child {
+
+    color: #66c58b;
+
+    font-size: 10px;
+}
+
+.anchorage-recommendation {
+
+    display: grid;
+
+    grid-template-columns: 145px 1fr;
+
+    min-height: 210px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.075),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    transition:
+        border-color .3s ease,
+        background .3s ease;
+}
+
+.anchorage-recommendation.anchorage-good {
+    border-color: rgba(91,185,126,.42);
+}
+
+.anchorage-recommendation.anchorage-watch {
+    border-color: rgba(225,177,58,.45);
+}
+
+.anchorage-recommendation.anchorage-limit {
+    border-color: rgba(220,105,86,.42);
+}
+
+.anchorage-compass {
+
+    position: relative;
+
+    min-height: 210px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-right:
+        1px solid rgba(255,255,255,.10);
+
+    color: #e1b13a;
+}
+
+.anchorage-compass-ring {
+
+    width: 94px;
+    height: 94px;
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    padding-top: 7px;
+
+    border:
+        1px solid rgba(225,177,58,.35);
+
+    border-radius: 50%;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+.anchorage-compass::before,
+.anchorage-compass::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 94px;
+    height: 1px;
+
+    background: rgba(255,255,255,.10);
+}
+
+.anchorage-compass::after {
+
+    transform: rotate(90deg);
+}
+
+.anchorage-compass-arrow {
+
+    position: absolute;
+
+    color: #ffffff;
+
+    font-size: 48px;
+
+    line-height: 1;
+
+    transform: translate(16px, 5px) rotate(-10deg);
+}
+
+.anchorage-main {
+
+    padding: 29px 35px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.anchorage-status {
+
+    display: inline-flex;
+
+    width: fit-content;
+
+    padding: 6px 10px;
+
+    margin-bottom: 12px;
+
+    background: rgba(94,184,126,.15);
+
+    color: #8ed0a5;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
+}
+
+.anchorage-limit .anchorage-status {
+
+    background: rgba(220,105,86,.12);
+
+    color: #e9a092;
+}
+
+.anchorage-watch .anchorage-status {
+
+    background: rgba(225,177,58,.13);
+
+    color: #e6c46e;
+}
+
+.anchorage-main h4 {
+
+    margin-bottom: 8px;
+
+    color: #ffffff;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 34px;
+
+    font-weight: 400;
+}
+
+.anchorage-main p {
+
+    max-width: 760px;
+
+    margin-bottom: 20px;
+
+    color: rgba(255,255,255,.68);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.anchorage-conditions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.anchorage-conditions span {
+
+    padding: 8px 11px;
+
+    border:
+        1px solid rgba(255,255,255,.11);
+
+    color: rgba(255,255,255,.72);
+
+    font-size: 10px;
+
+    letter-spacing: .5px;
+}
+
+.anchorage-list {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap: 1px;
+
+    margin-top: 1px;
+
+    background:
+        rgba(255,255,255,.11);
+}
+
+.anchorage-item {
+
+    min-height: 90px;
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    background:
+        rgba(3,25,38,.58);
+}
+
+.anchorage-item strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #ffffff;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 17px;
+
+    font-weight: 400;
+}
+
+.anchorage-item small {
+
+    display: block;
+
+    color: rgba(255,255,255,.48);
+
+    font-size: 9px;
+
+    line-height: 1.5;
+}
+
+.anchorage-item {
+    transition: background .3s ease, box-shadow .3s ease;
+}
+
+.anchorage-item-active {
+    background: rgba(102,197,139,.09) !important;
+    box-shadow: inset 0 2px 0 rgba(102,197,139,.55);
+}
+
+.anchorage-item-active strong {
+    color: #f5f2e8;
+}
+
+.anchorage-item-muted {
+    opacity: .62;
+}
+
+.anchorage-compass-arrow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    color: #ffffff;
+    font-size: 48px;
+    line-height: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+    transform-origin: 50% 50%;
+    transition: transform .7s cubic-bezier(.2,.8,.2,1);
+    text-shadow: 0 3px 16px rgba(0,0,0,.28);
+}
+
+.anchorage-dot {
+
+    flex:
+        0 0 9px;
+
+    width: 9px;
+    height: 9px;
+
+    margin-top: 5px;
+
+    border-radius: 50%;
+
+    background: #66c58b;
+
+    box-shadow:
+        0 0 0 4px rgba(102,197,139,.10);
+}
+
+.anchorage-dot-watch {
+
+    background: #e1b13a;
+
+    box-shadow:
+        0 0 0 4px rgba(225,177,58,.10);
+}
+
+.anchorage-dot-limit {
+
+    background: #d66b59;
+
+    box-shadow:
+        0 0 0 4px rgba(214,107,89,.10);
+}
+
+.anchorage-note {
+
+    margin-top: 17px;
+
+    padding: 13px 16px;
+
+    border-left:
+        2px solid #e1b13a;
+
+    background:
+        rgba(225,177,58,.045);
+
+    color: rgba(255,255,255,.48);
+
+    font-size: 10px;
+
+    line-height: 1.65;
+}
+
+.anchorage-source {
+
+    margin-top: 12px;
+
+    color: rgba(255,255,255,.32);
+
+    font-size: 9px;
+
+    letter-spacing: .4px;
+}
+
+
+
+/* PREVISIÓN */
+
+.marine-forecast {
+
+    margin-top: 45px;
+}
+
+.marine-forecast h3 {
+
+    margin-bottom: 20px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 29px;
+
+    font-weight: 400;
+}
+
+.marine-forecast-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6,1fr);
+
+    gap: 8px;
+}
+
+.marine-forecast-card {
+
+    padding:
+        18px
+        14px;
+
+    background:
+        rgba(255,255,255,.045);
+
+    border:
+        1px solid rgba(255,255,255,.07);
+
+    transition:
+        background .3s ease;
+}
+
+.marine-forecast-card:hover {
+    background:
+        rgba(255,255,255,.09);
+}
+
+.marine-forecast-time {
+
+    margin-bottom: 15px;
+
+    color: #e1b13a;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+.marine-forecast-card div:not(.marine-forecast-time) {
+
+    margin-top: 7px;
+
+    color:
+        rgba(255,255,255,.68);
+
+    font-size: 10px;
+}
+
+.marine-forecast-temperature {
+
+    color: #fff !important;
+
+    font-size: 17px !important;
+}
+
+
+/* RADAR DE VIENTO */
+
+.wind-radar {
+    margin-top: 48px;
+    padding: 28px;
+    background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 25px 70px rgba(0,0,0,.20);
+}
+
+.wind-radar-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.wind-radar-title {
+    margin: 0 !important;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.wind-radar-intro {
+    max-width: 620px;
+    margin: 7px 0 0;
+    color: rgba(255,255,255,.58);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.wind-radar-badge {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border: 1px solid rgba(225,177,58,.38);
+    color: #e1b13a;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.wind-radar-frame {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    background: #061d2b;
+    border: 1px solid rgba(255,255,255,.10);
+}
+
+.wind-radar-frame iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+}
+
+.wind-radar-note {
+    margin: 12px 0 0;
+    color: rgba(255,255,255,.40);
+    font-size: 9px;
+    line-height: 1.55;
+}
+
+@media (max-width:600px) {
+    .wind-radar {
+        margin-top: 35px;
+        padding: 18px;
+    }
+
+    .wind-radar-header {
+        display: block;
+    }
+
+    .wind-radar-badge {
+        display: inline-block;
+        margin-top: 14px;
+    }
+
+    .wind-radar-frame {
+        height: 430px;
+    }
+}
+
+
+/* =========================================================
+   ÁREA PRIVADA
+   ========================================================= */
+
+.members-login {
+
+    max-width: 550px;
+
+    margin-top: 45px;
+
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.12);
+}
+
+.members-login h3 {
+
+    margin-bottom: 10px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 27px;
+
+    font-weight: 400;
+}
+
+.members-login p {
+
+    color:
+        rgba(255,255,255,.60);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.members-pin-form {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.members-pin-form input {
+
+    width: 180px;
+
+    padding:
+        14px;
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    background:
+        rgba(0,0,0,.18);
+
+    color: #fff;
+
+    outline: none;
+}
+
+.members-pin-form button {
+
+    padding:
+        0 25px;
+
+    border: 0;
+
+    background: #d9aa39;
+
+    color: #071d2a;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+.members-error {
+
+    color: #e98a8a !important;
+
+    margin-top: 12px;
+
+}
+
+.members-private {
+
+    margin-top: 45px;
+}
+
+.members-private h3 {
+
+    margin-bottom: 12px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 35px;
+
+    font-weight: 400;
+}
+
+.members-private > p {
+
+    color:
+        rgba(255,255,255,.64);
+}
+
+.members-private-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+.member-private-card {
+
+    padding: 27px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.10);
+
+    transition:
+        transform .3s ease;
+}
+
+.member-private-card:hover {
+    transform: translateY(-4px);
+}
+
+.member-private-card > span {
+
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-size: 24px;
+}
+
+.member-private-card h4 {
+
+    margin-bottom: 10px;
+
+    color: #fff;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 23px;
+
+    font-weight: 400;
+}
+
+.member-private-card p {
+
+    color:
+        rgba(255,255,255,.60);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+.private-summary {
+
+    grid-column:
+        1 / -1;
+
+    border-left:
+        3px solid #d9aa39;
+}
+
+.private-summary ul {
+
+    margin:
+        20px
+        0;
+
+    padding-left: 18px;
+}
+
+.private-summary li {
+
+    margin-bottom: 10px;
+
+    color:
+        rgba(255,255,255,.75);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.document-link {
+
+    display: inline-flex;
+
+    margin-top: 8px;
+
+    padding:
+        13px
+        18px;
+
+    background: #d9aa39;
+
+    color: #071d2a;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.members-logout {
+
+    margin-top: 25px;
+
+    padding:
+        12px
+        20px;
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    background: transparent;
+
+    color: #fff;
+
+    cursor: pointer;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   CONTACTO
+   ========================================================= */
+
+.contact-info {
+
+    margin-top: 35px;
+}
+
+.contact-info p {
+
+    margin-bottom: 9px;
+
+    font-size: 14px;
+}
+
+.contact-info a {
+    color: #a37a20;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+
+    padding:
+        45px 7%;
+
+    background: #041520;
+
+    color:
+        rgba(255,255,255,.48);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+.footer p {
+    margin-bottom: 7px;
+}
+
+
+/* =========================================================
+   TABLET HORIZONTAL
+   ========================================================= */
+
+@media (max-width:1150px) {
+
+    .header {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .logo {
+        width: 155px;
+    }
+
+    .navigation {
+        gap: 16px;
+        margin-right: 10px;
+    }
+
+    .navigation a {
+        font-size: 9px;
+    }
+
+    .language-selector {
+        right: 25px;
+    }
+
+    .quick-links {
+        height: 175px;
+    }
+
+    .quick-link {
+        height: 175px;
+        padding: 22px 18px;
+    }
+
+    .quick-link h3 {
+        font-size: 18px;
+    }
+
+    .quick-link p {
+        font-size: 9px;
+    }
+
+    .marine-dashboard {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .marine-forecast-grid {
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+    .activity-card-image {
+        height: 280px;
+    }
+}
+
+
+/* =========================================================
+   TABLET VERTICAL
+   ========================================================= */
+
+@media (max-width:900px) {
+
+    .navigation {
+        display: none;
+    }
+
+    .language-selector {
+        top: 22px;
+        right: 25px;
+    }
+
+    .hero-content {
+        width: 68%;
+        margin-left: 6%;
+    }
+
+    .quick-links {
+
+        display: flex;
+
+        height: 175px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        scrollbar-width: none;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .quick-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .quick-link {
+
+        flex:
+            0 0 205px;
+
+        min-width: 205px;
+
+        height: 175px;
+
+        padding:
+            25px
+            22px;
+    }
+
+    .cards {
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .activity-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+    .marine-dashboard {
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .marine-extra-info {
+        grid-template-columns:
+            1fr 1fr 1fr;
+    }
+
+    .marine-forecast-grid {
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+    .members-private-grid {
+        grid-template-columns:
+            1fr 1fr;
+    }
+}
+
+
+/* =========================================================
+   MÓVIL
+   ========================================================= */
+
+@media (max-width:600px) {
+
+    .header {
+
+        height: 95px;
+
+        padding:
+            17px
+            20px;
+    }
+
+    .logo {
+        width: 130px;
+    }
+
+    .language-selector {
+        top: 17px;
+        right: 18px;
+    }
+
+    .hero {
+
+        min-height: 760px;
+
+        height: 100svh;
+
+        align-items: flex-start;
+
+        background-position:
+            60% center;
+    }
+
+    .hero-overlay {
+
+        background:
+            linear-gradient(
+                to bottom,
+                rgba(2,18,29,.22),
+                rgba(2,18,29,.30) 38%,
+                rgba(2,18,29,.92) 100%
+            );
+    }
+
+    .hero-content {
+
+        width: 100%;
+
+        margin: 0;
+
+        padding:
+            245px
+            25px
+            220px;
+
+        transform: none;
+    }
+
+    .hero-kicker {
+
+        font-size: 9px;
+
+        letter-spacing: 2.7px;
+    }
+
+    .hero h1 {
+        font-size: 41px;
+    }
+
+    .hero-content > p {
+        font-size: 14px;
+    }
+
+
+    /* QUICK */
+
+    .quick-links {
+
+        height: 150px;
+
+        background:
+            rgba(3,24,38,.48);
+    }
+
+    .quick-link {
+
+        flex:
+            0 0 195px;
+
+        min-width: 195px;
+
+        height: 150px;
+
+        padding:
+            18px;
+    }
+
+    .quick-icon {
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+
+    .quick-link h3 {
+        font-size: 18px;
+    }
+
+    .quick-link p {
+        font-size: 9px;
+    }
+
+
+    /* SECCIONES */
+
+    .section {
+        padding:
+            78px
+            25px;
+    }
+
+    .section h2 {
+        font-size: 40px;
+    }
+
+    .cards {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    /* NÁUTICA */
+
+    .tariff-area {
+        padding: 20px;
+    }
+
+    .tariff-table {
+        min-width: 600px;
+    }
+
+
+    /* ACTIVIDADES */
+
+    .activity-grid {
+        gap: 18px;
+    }
+
+    .activity-card {
+        min-height: auto;
+    }
+
+    .activity-card-image {
+        height: 235px;
+    }
+
+    .activity-card-content {
+        padding:
+            27px
+            23px
+            28px;
+    }
+
+    .activity-card h3 {
+        font-size: 26px;
+    }
+
+    .activity-meta {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    /* HISTORIA */
+
+    .section-image {
+        min-height: 800px;
+
+        background-position:
+            58% center;
+    }
+
+    .section-image-overlay {
+
+        background:
+            linear-gradient(
+                to bottom,
+                rgba(3,20,31,.35),
+                rgba(3,20,31,.72) 42%,
+                rgba(3,20,31,.93)
+            );
+    }
+
+    .canyet-story {
+        padding:
+            50px
+            0;
+    }
+
+    .canyet-story p {
+        font-size: 13px;
+        line-height: 1.68;
+    }
+
+
+    /* MAR */
+
+    .marine-section {
+        padding:
+            78px
+            25px;
+    }
+
+    .marine-section h2 {
+        font-size: 40px;
+    }
+
+    .marine-dashboard {
+        grid-template-columns:
+            1fr;
+    }
+
+    .marine-card {
+        min-height: 180px;
+    }
+
+    .marine-extra-info {
+        grid-template-columns:
+            1fr;
+    }
+
+    .marine-forecast-grid {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+
+    /* SOCIOS */
+
+    .members-pin-form {
+        flex-direction: column;
+    }
+
+    .members-pin-form input {
+        width: 100%;
+    }
+
+    .members-pin-form button {
+        min-height: 45px;
+    }
+
+    .members-private-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+    .private-summary {
+        grid-column: auto;
+    }
+
+}
+
+
+/* =========================================================
+   MÓVIL PEQUEÑO
+   ========================================================= */
+
+@media (max-width:400px) {
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .logo {
+        width: 115px;
+    }
+
+    .hero-content {
+        padding-top: 230px;
+    }
+
+    .quick-link {
+        flex-basis: 180px;
+        min-width: 180px;
+    }
+
+    .marine-section h2 {
+        font-size: 36px;
+    }
+
+}
+
+
+/* =========================================================
+   ANIMACIONES
+   ========================================================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content {
+    animation:
+        fadeUp .9s ease both;
+}
+
+.activity-card,
+.card {
+    will-change: transform;
+}
+
+
+
+/* =========================================================
+   AJUSTES FINALES · ESCRITORIO
+   ========================================================= */
+
+/* Oculta la barra visual sin bloquear el desplazamiento */
+html,
+body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+/* En ordenador, centra más el bloque de texto de la portada.
+   Tablet y móvil conservan exactamente su posición actual. */
+@media (min-width: 901px) {
+    .hero-content {
+        transform: translateY(-42px);
+    }
+}
+
+/* La sección ACTIVITATS tiene fondo claro: el título no puede ser blanco */
+.activity-section .section-kicker {
+    color: #b48a28;
+}
+
+.activity-section h2,
+.activity-section .section h2 {
+    color: #173447 !important;
+}
+
+.activity-section .activity-intro {
+    color: #455563 !important;
+}
+
+/* Refuerzo para que las imágenes de la historia se muestren correctamente */
+.canyet-history-photo img,
+.canyet-history-feature img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+@media (max-width: 900px) {
+    .anchorage-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .anchorage-recommendation {
+        grid-template-columns: 110px 1fr;
+    }
+    .anchorage-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .anchorage-recommendation {
+        grid-template-columns: 1fr;
+    }
+    .anchorage-compass {
+        min-height: 135px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .anchorage-main {
+        padding: 25px 22px;
+    }
+    .anchorage-main h4 {
+        font-size: 29px;
+    }
+    .anchorage-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ================= MAPA DE FONDEJOS ================= */
+.anchorage-map-wrap{
+    width:100%;
+    margin:28px auto 0;
+    border:1px solid rgba(225,177,58,.24);
+    background:rgba(255,255,255,.035);
+    border-radius:18px;
+    overflow:hidden;
+}
+.anchorage-map-header{
+    width:100%;
+    box-sizing:border-box;
+    padding:20px 22px 16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+    text-align:center;
+}
+.anchorage-map-title{
+    display:flex;
+    width:100%;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    align-items:center;
+}
+.anchorage-map-header .marine-label{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto;
+}
+.anchorage-map-header h4{
+    margin-top:4px;
+    font-family:Georgia,serif;
+    font-size:22px;
+    font-weight:400;
+    color:#fff;
+}
+.anchorage-map-hint{
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,.58);
+}
+#anchorage-map{height:430px;width:100%;background:#dbe7e9;}
+.anchorage-coverage{
+    width:100%;
+    box-sizing:border-box;
+    margin:30px 0 0;
+    padding:0;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:8px 18px;
+    font-family:Montserrat,Arial,sans-serif;
+    color:rgba(255,255,255,.9);
+    font-size:14px;
+    line-height:1.5;
+}
+.anchorage-coverage span:first-child{
+    font-weight:600;
+    letter-spacing:.04em;
+}
+.anchorage-coverage span:last-child{
+    color:rgba(255,255,255,.7);
+}
+.anchorage-map-legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    padding:12px 18px 15px;
+    font-size:11px;
+    color:rgba(255,255,255,.68);
+}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;}
+.legend-good{background:#54c77a}.legend-conditional{background:#e1b13a}.legend-caution{background:#e37b6b}
+.anchorage-map-popup{font-family:Montserrat,Arial,sans-serif;min-width:210px;color:#10212b;}
+.anchorage-map-popup strong{display:block;font-family:Georgia,serif;font-size:18px;margin-bottom:5px;}
+.anchorage-map-popup .popup-status{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:8px;}
+.anchorage-map-popup p{font-size:12px;line-height:1.5;margin:0 0 7px;}
+.anchorage-map-popup small{font-size:10px;color:#66727a;}
+
+.anchorage-restrictions{
+    margin:28px auto 0;
+    border:1px solid rgba(210,82,72,.28);
+    border-radius:18px;
+    background:rgba(255,255,255,.025);
+    overflow:hidden;
+}
+.anchorage-restrictions-head{padding:22px 22px 12px;text-align:center;}
+.anchorage-restrictions-head .marine-label{display:inline-flex;margin:0 auto;}
+.anchorage-restrictions-head h4{margin:6px 0 7px;font-family:Georgia,serif;font-size:22px;font-weight:400;color:#fff;}
+.anchorage-restrictions-head p{margin:0 auto;color:rgba(255,255,255,.64);font-size:12px;line-height:1.55;max-width:760px;}
+.anchorage-restrictions-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 18px 16px;}
+.anchorage-restrictions-grid article{padding:13px 13px 14px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.025);}
+.anchorage-restrictions-grid b{display:block;color:#e9b0a9;font-size:10px;letter-spacing:.09em;margin-bottom:6px;}
+.anchorage-restrictions-grid span{display:block;color:rgba(255,255,255,.68);font-size:11px;line-height:1.5;}
+.anchorage-restrictions-sites{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid rgba(255,255,255,.07);}
+.anchorage-restrictions-sites>div{padding:11px 18px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:10px;align-items:flex-start;}
+.anchorage-restrictions-sites>div:nth-child(odd){border-right:1px solid rgba(255,255,255,.06);}
+.anchorage-restrictions-sites strong{min-width:115px;color:#fff;font-family:Georgia,serif;font-size:14px;font-weight:400;}
+.anchorage-restrictions-sites span{color:rgba(255,255,255,.62);font-size:11px;line-height:1.45;}
+.anchorage-restrictions-foot{padding:13px 18px 15px;text-align:center;color:rgba(255,255,255,.5);font-size:10px;letter-spacing:.03em;}
+.legend-no-anchor{background:#c6534c;}
+@media(max-width:900px){.anchorage-restrictions-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:700px){
+    .anchorage-restrictions-head{padding:18px 15px 10px;}
+    .anchorage-restrictions-head h4{font-size:20px;}
+    .anchorage-restrictions-grid{grid-template-columns:1fr;padding:9px 12px 13px;}
+    .anchorage-restrictions-sites{grid-template-columns:1fr;}
+    .anchorage-restrictions-sites>div:nth-child(odd){border-right:0;}
+    .anchorage-restrictions-sites strong{min-width:92px;}
+    .anchorage-restrictions-sites>div{padding:10px 13px;}
+}
+
+.anchorage-marker{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.35);}
+.anchorage-marker > span{display:block;transform:rotate(45deg);font-size:10px;line-height:16px;text-align:center;color:#fff;font-weight:700;}
+.anchorage-marker.good{background:#2f9b5d}.anchorage-marker.conditional{background:#c9961d}.anchorage-marker.caution{background:#c55f51}.anchorage-marker.muted{background:#6c7780}
+@media(max-width:700px){
+    .anchorage-map-header{align-items:center;flex-direction:column;gap:8px;padding:17px 16px 12px;text-align:center;}
+    .anchorage-map-title{align-items:center;}
+    #anchorage-map{height:360px;}
+    .anchorage-map-hint{font-size:10px;}
+    .anchorage-coverage{margin-top:26px;gap:5px 12px;font-size:13px;}
+    .anchorage-map-legend{gap:10px;font-size:10px;padding:10px 13px 13px;}
+}
+
+/* CLUB · dades de constitució i targetes */
+.club-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:34px 0 24px}
+.club-fact{min-height:112px;border:1px solid rgba(17,37,55,.14);border-radius:18px;background:rgba(255,255,255,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.club-fact strong{display:block;color:#27365d;font-size:clamp(25px,3vw,36px);font-weight:750;line-height:1.15;letter-spacing:-.5px}
+.club-fact span{display:block;margin-top:8px;color:#48515c;font-size:13px;letter-spacing:.2px}
+.club-main-copy{font-size:clamp(16px,1.35vw,19px);line-height:1.75;text-align:justify;margin:12px 0 30px;color:#26323c}
+.club-cards .card{padding:28px 25px}
+#club .club-cards .card h3{display:block!important;visibility:visible!important;opacity:1!important;font-size:21px!important;font-weight:700!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;margin:0 0 14px!important;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.22)!important}
+#club .club-cards .card p{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+/* Ajuste definitivo del logo: reservar altura suficiente y evitar cualquier recorte */
+@media(max-width:600px){header.header{height:auto!important;min-height:250px!important;padding-top:22px!important;padding-bottom:24px!important;overflow:visible!important}header.header .logo{display:block!important;width:175px!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important}header.header .logo img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:top center!important}}
+@media(min-width:601px){header.header{height:auto!important;min-height:225px!important;overflow:visible!important}header.header .logo{width:185px!important;height:auto!important;overflow:visible!important}header.header .logo img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}}
+@media(max-width:650px){.club-facts{grid-template-columns:1fr;gap:10px}.club-fact{min-height:90px}.club-main-copy{text-align:left}}
+
+.footer-social{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;font-size:12px;letter-spacing:1px}.footer-social a:hover{color:#e4b63d}
+</style>
+
+<!-- Leaflet: overrides to prevent the site's global image rules from breaking map tiles -->
+<style>
+#anchorage-map.leaflet-container { position: relative; overflow: hidden; }
+#anchorage-map .leaflet-tile-pane img.leaflet-tile {
+  max-width: none !important;
+  width: 256px !important;
+  height: 256px !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#anchorage-map .leaflet-marker-icon,
+#anchorage-map .leaflet-marker-shadow,
+#anchorage-map .leaflet-pane img { max-width: none !important; }
+#anchorage-map .leaflet-control-zoom a { box-sizing: content-box; }
+</style>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<style>
+@media (max-width: 700px) {
+  .herbarium-map-wrap > div:nth-child(2) { height: 460px !important; }
+}
+</style>
+<style>
+@media (min-width: 901px) {
+  .quick-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .club-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.mobile-nav { display: none; }
+@media (max-width: 900px) {
+  body { padding-bottom: 68px; }
+  .mobile-nav {
+    position: fixed; inset: auto 0 0; z-index: 80;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: 66px; padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    background: rgba(4, 24, 37, .96); border-top: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  .mobile-nav a { position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; color: rgba(255,255,255,.68); font-size: 17px; line-height: 1;
+  }
+  .mobile-nav a small { font-size: 8px; letter-spacing: .06em; white-space: nowrap; }
+  .mobile-nav a.active { color: #e1b13a; }
+  .mobile-nav a.active::before {
+    content: ""; position: absolute; top: -1px; width: 22px; height: 2px;
+    background: #e1b13a; border-radius: 0 0 2px 2px;
+  }
+  .club-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .mobile-nav { padding-left: 3px; padding-right: 3px; }
+  .mobile-nav a small { font-size: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header class="header">
+
+<a href="#inicio" class="logo">
+
+    <img
+        src="images/logo-canyet-original-ball.png"
+        alt="Club Nàutic Canyet">
+
+</a>
+
+
+<nav class="navigation">
+
+    <a href="#inicio"
+       class="active"
+       data-i18n="nav_inicio">
+        INICI
+    </a>
+
+    <a href="#club"
+       data-i18n="nav_club">
+        EL CLUB
+    </a>
+
+    
+
+    <a href="#actividades"
+       data-i18n="nav_actividades">
+        ACTIVITATS
+    </a>
+
+    
+
+    <a href="#maritemps"
+       data-i18n="nav_mar">
+        MAR I TEMPS
+    </a>
+
+    <a href="#contacto"
+       data-i18n="nav_contacto">
+        CONTACTE
+    </a>
+
+</nav>
+
+
+<div class="language-selector">
+
+    <button
+        class="lang-active"
+        onclick="changeLanguage('ca')">
+        CAT
+    </button>
+
+    <span>|</span>
+
+    <button onclick="changeLanguage('es')">
+        ES
+    </button>
+
+    <span>|</span>
+
+    <button onclick="changeLanguage('fr')">
+        FR
+    </button>
+    <span>|</span>
+    <button onclick="changeLanguage('en')">EN</button>
+
+</div>
+
+</header>
+<nav class="mobile-nav" aria-label="Navegació principal">
+    <a href="#inicio"><span aria-hidden="true">⌂</span><small data-i18n="nav_inicio">INICI</small></a>
+    <a href="#club"><span aria-hidden="true">◉</span><small data-i18n="nav_club">EL CLUB</small></a>
+    <a href="#actividades"><span aria-hidden="true">✦</span><small data-i18n="nav_actividades">ACTIVITATS</small></a>
+    <a href="#maritemps"><span aria-hidden="true">≋</span><small data-i18n="nav_mar">MAR I TEMPS</small></a>
+    <a href="#contacto"><span aria-hidden="true">✉</span><small data-i18n="nav_contacto">CONTACTE</small></a>
+</nav>
+
+
+
+<main>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+
+<section id="inicio"
+         class="hero">
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+
+    <span class="hero-kicker"
+          data-i18n="hero_kicker">
+        CLUB NÀUTIC CANYET
+    </span>
+
+    <h1 data-i18n="hero_title">MAR, NATURA<br>I COMUNITAT</h1>
+
+    <p data-i18n="hero_text">
+        Un espai únic al cor de la Costa Brava
+    </p>
+
+</div>
+
+
+<section class="quick-links">
+
+
+    <a href="#club"
+       class="quick-link">
+
+        <span class="quick-icon">◉</span>
+
+        <h3 data-i18n="quick_club">
+            EL CLUB
+        </h3>
+
+        <p data-i18n="quick_club_text">Valors, comunitat i cura del paisatge</p>
+
+        <span class="quick-arrow">→</span>
+
+    </a>
+
+
+    
+
+
+    <a href="#actividades"
+       class="quick-link">
+
+        <span class="quick-icon">◉</span>
+
+        <h3 data-i18n="quick_activities">
+            ACTIVITATS
+        </h3>
+
+        <p data-i18n="quick_activities_text">
+            Sortides especials i experiències al mar
+        </p>
+
+        <span class="quick-arrow">→</span>
+
+    </a>
+
+
+    
+
+
+    <a href="#maritemps"
+       class="quick-link">
+
+        <span class="quick-icon">🌊</span>
+
+        <h3 data-i18n="quick_weather">
+            MAR I TEMPS
+        </h3>
+
+        <p data-i18n="quick_weather_text">
+            Estat de la mar, vent i previsió a Canyet
+        </p>
+
+        <span class="quick-arrow">→</span>
+
+    </a>
+
+
+</section>
+
+</section>
+
+
+
+<!-- =========================================================
+     EL CLUB
+     ========================================================= -->
+
+<section id="club" class="section section-light">
+<div class="container">
+    <span class="section-kicker" data-i18n="club_kicker">EL CLUB</span>
+    <h2 data-i18n="club_title">Una comunitat amb identitat pròpia</h2>
+
+    <div class="club-facts">
+        <div class="club-fact"><strong data-i18n="club_community_stat">COMUNITAT</strong><span data-i18n="club_community_stat_label">Costa Brava</span></div>
+        <div class="club-fact"><strong data-i18n="club_nonprofit">SENSE ÀNIM</strong><span data-i18n="club_nonprofit_sub">DE LUCRE</span></div>
+    </div>
+
+    <p class="club-main-copy" data-i18n="club_text_1">El Club Nàutic Canyet és una comunitat que comparteix el respecte pel Mediterrani i la cura del paisatge de Cala Canyet. Un espai de convivència per gaudir de la Costa Brava amb responsabilitat.</p>
+
+    <div class="cards club-cards">
+        <article class="card"><h3 data-i18n="club_foundation_title">Entorn</h3><p data-i18n="club_foundation_text">Respecte per la natura i pel paisatge de Cala Canyet.</p></article>
+        <article class="card"><h3 data-i18n="club_values_title">Valors</h3><p data-i18n="club_values_text">Respecte pel mar, convivència, natura i una manera responsable de gaudir de la Costa Brava.</p></article>
+        <article class="card"><h3 data-i18n="club_community_title">Comunitat</h3><p data-i18n="club_community_text">Un club pensat per compartir experiències i reforçar el sentit comunitari de Canyet.</p></article>
+    </div>
+</div>
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================================================
+     ACTIVIDADES
+     ========================================================= -->
+
+<section id="actividades"
+         class="section activity-section">
+
+<div class="container">
+
+    <span class="section-kicker"
+          data-i18n="activities_kicker">
+        ACTIVITATS
+    </span>
+
+    <h2 data-i18n="activities_title">
+        Experiències per viure el mar
+    </h2>
+
+    <p class="activity-intro"
+       data-i18n="activities_intro">
+        Sortides especials per gaudir de la Costa Brava
+        d'una manera diferent.
+    </p>
+
+
+    <div class="activity-grid">
+
+
+        <!-- FUEGOS -->
+
+        <article class="activity-card">
+
+            <img
+                class="activity-card-image"
+                src="images/CAB4665A-33BF-4BF0-911B-FA93D63C3F12.png"
+                alt="Focs artificials de Sant Feliu de Guíxols">
+
+            <div class="activity-card-content">
+
+                <div class="activity-number">
+                    01
+                </div>
+
+                <h3 data-i18n="fireworks_title">
+                    Focs artificials
+                </h3>
+
+                <p data-i18n="fireworks_text">
+                    Una sortida especial en embarcació per
+                    contemplar els focs artificials de
+                    Sant Feliu de Guíxols des del mar.
+                </p>
+
+
+                <div class="activity-meta">
+
+                    <div class="activity-meta-item">
+
+                        <span data-i18n="date_label">
+                            DATA
+                        </span>
+
+                        <strong>
+                            08/08/2026
+                        </strong>
+
+                    </div>
+
+
+                    <div class="activity-meta-item">
+
+                        <span data-i18n="place_label">
+                            EXPERIÈNCIA
+                        </span>
+
+                        <strong data-i18n="fireworks_place">
+                            Sant Feliu de Guíxols · des del mar
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- ECLIPSE -->
+
+        <article class="activity-card">
+
+            <img
+                class="activity-card-image"
+                src="images/ChatGPT%20Image%2011%20ago%202026%2C%2020_30_25.png"
+                alt="Sortida en vaixell per observar l'eclipsi">
+
+            <div class="activity-card-content">
+
+                <div class="activity-number">
+                    02
+                </div>
+
+                <h3 data-i18n="eclipse_title">
+                    Sortida per veure l'eclipsi
+                </h3>
+
+                <p data-i18n="eclipse_text">
+                    Una sortida especial per viure l'eclipsi
+                    des del mar davant de Canyet · Rosamar.
+                </p>
+
+
+                <div class="activity-meta">
+
+                    <div class="activity-meta-item">
+
+                        <span data-i18n="date_label">
+                            DATA
+                        </span>
+
+                        <strong>
+                            12/08/2026
+                        </strong>
+
+                    </div>
+
+
+                    <div class="activity-meta-item">
+
+                        <span data-i18n="departure_label">
+                            SORTIDA
+                        </span>
+
+                        <strong>
+                            18:30–19:00 h
+                        </strong>
+
+                    </div>
+
+
+                    <div class="activity-meta-item">
+
+                        <span data-i18n="departure_place_label">
+                            SORTIDA DES DE
+                        </span>
+
+                        <strong data-i18n="departure_place">
+                            Camp de boies
+                        </strong>
+
+                    </div>
+
+
+                    <div class="activity-meta-item">
+
+                        <span data-i18n="route_label">
+                            NAVEGACIÓ
+                        </span>
+
+                        <strong>
+                            165° S-SE · 0,5 milles nàutiques
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================================================
+     MAR I TEMPS
+     ========================================================= -->
+
+<section id="maritemps"
+         class="marine-section">
+
+<div class="container">
+
+    <span class="section-kicker"
+          data-i18n="marine_kicker">
+        MAR I TEMPS
+    </span>
+
+    <h2>
+        Canyet · Rosamar
+    </h2>
+
+    <p class="marine-intro"
+       data-i18n="marine_intro">
+        Estat actual de la mar, vent i condicions
+        meteorològiques a Canyet · Rosamar.
+    </p>
+
+    <div class="marine-location">
+        📍 CANYET · ROSAMAR · COSTA BRAVA
+    </div>
+
+
+    <div class="marine-dashboard">
+
+
+        <article class="marine-card">
+
+            <span class="marine-icon">
+                🌡️
+            </span>
+
+            <span class="marine-label"
+                  data-i18n="marine_temperature">
+                TEMPERATURA
+            </span>
+
+            <strong id="marine-temperature">
+                —
+            </strong>
+
+            <small>°C</small>
+
+        </article>
+
+
+        <article class="marine-card">
+
+            <span class="marine-icon">
+                🌊
+            </span>
+
+            <span class="marine-label"
+                  data-i18n="marine_wave">
+                ESTAT DE LA MAR
+            </span>
+
+            <strong id="marine-wave">
+                —
+            </strong>
+
+            <small>m</small>
+
+        </article>
+
+
+        <article class="marine-card">
+
+            <span class="marine-icon">
+                💨
+            </span>
+
+            <span class="marine-label"
+                  data-i18n="marine_wind">
+                VENT
+            </span>
+
+            <strong id="marine-wind">
+                —
+            </strong>
+
+            <small>km/h</small>
+
+        </article>
+
+
+        <article class="marine-card">
+
+            <span class="marine-icon">
+                🧭
+            </span>
+
+            <span class="marine-label"
+                  data-i18n="marine_direction">
+                DIRECCIÓ DEL VENT
+            </span>
+
+            <strong id="marine-direction">
+                —
+            </strong>
+
+            <small></small>
+
+        </article>
+
+
+    </div>
+
+
+    <div class="marine-update">
+
+        <span>●</span>
+
+        <span>
+            ACTUALITZANT...
+        </span>
+
+    </div>
+
+
+    <div id="marine-extra-info"
+         class="marine-extra-info">
+    </div>
+
+
+    <div class="marine-forecast">
+
+        <h3 data-i18n="marine_forecast_title">
+            Previsió marítima
+        </h3>
+
+        <div id="marine-forecast-grid"
+             class="marine-forecast-grid">
+
+            <div>
+                Carregant previsió...
+            </div>
+
+        </div>
+
+
+
+    <!-- =========================================================
+         ON FONDEJAR AVUI?
+         RECOMANACIÓ DINÀMICA DE FONDEIG
+         ========================================================= -->
+
+    <div class="anchorage-section">
+
+        <div class="anchorage-header">
+
+            <div>
+                <span class="marine-label">
+                    ON FONDEJAR AVUI?
+                </span>
+
+                <h3 data-i18n="anchorage_title">
+                    On fondejar avui?
+                </h3>
+
+                <p data-i18n="anchorage_intro">
+                    Una orientació de fondeig segons el vent i l'estat de la mar.
+                </p>
+            </div>
+
+            <span class="anchorage-live">
+                <span>●</span>
+                <span data-i18n="anchorage_live">DADES EN DIRECTE</span>
+            </span>
+
+        </div>
+
+
+        <div id="anchorage-recommendation"
+             class="anchorage-recommendation">
+
+            <div class="anchorage-compass">
+                <span class="anchorage-compass-ring">N</span>
+                <span id="anchorage-compass-arrow"
+              class="anchorage-compass-arrow"
+              aria-hidden="true">↑</span>
+            </div>
+
+            <div class="anchorage-main">
+
+                <span class="anchorage-status"
+                      data-i18n="anchorage_calculating">
+                    CALCULANT RECOMANACIÓ...
+                </span>
+
+                <h4 id="anchorage-place">
+                    —
+                </h4>
+
+                <p id="anchorage-reason">
+                    —
+                </p>
+
+                <div class="anchorage-conditions">
+                    <span id="anchorage-wind">Vent —</span>
+                    <span id="anchorage-wave">Mar —</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="anchorage-list anchorage-list-expanded">
+
+            <article class="anchorage-item" data-anchorage="sa-conca">
+                <span class="anchorage-dot anchorage-dot-good"></span><div><strong>Cala Sa Conca</strong><small class="anchorage-advice" data-anchorage-advice="sa-conca">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="sant-pol">
+                <span class="anchorage-dot anchorage-dot-good"></span><div><strong>Platja de Sant Pol</strong><small class="anchorage-advice" data-anchorage-advice="sant-pol">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="vigata">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Cala del Vigatà</strong><small class="anchorage-advice" data-anchorage-advice="vigata">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="boies-blanques">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Boies blanques</strong><small class="anchorage-advice" data-anchorage-advice="boies-blanques">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="ses-mongetes">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Ses Mongetes</strong><small class="anchorage-advice" data-anchorage-advice="ses-mongetes">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="musics">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Cala dels Músics</strong><small class="anchorage-advice" data-anchorage-advice="musics">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="rampells">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Cala dels Rampells</strong><small class="anchorage-advice" data-anchorage-advice="rampells">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="bosc">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Cala d'en Bosc</strong><small class="anchorage-advice" data-anchorage-advice="bosc">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="romaguer">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Cala Romaguer</strong><small class="anchorage-advice" data-anchorage-advice="romaguer">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="concagats">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Cala de Concagats</strong><small class="anchorage-advice" data-anchorage-advice="concagats">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="salionc">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Cala Salionç</strong><small class="anchorage-advice" data-anchorage-advice="salionc">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="futadera">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Cala Futadera</strong><small class="anchorage-advice" data-anchorage-advice="futadera">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="giverola">
+                <span class="anchorage-dot anchorage-dot-good"></span><div><strong>Cala Giverola</strong><small class="anchorage-advice" data-anchorage-advice="giverola">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="pola">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Cala Pola</strong><small class="anchorage-advice" data-anchorage-advice="pola">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="bona">
+                <span class="anchorage-dot anchorage-dot-watch"></span><div><strong>Cala Bona</strong><small class="anchorage-advice" data-anchorage-advice="bona">—</small></div>
+            </article>
+            <article class="anchorage-item" data-anchorage="tossa">
+                <span class="anchorage-dot anchorage-dot-good"></span><div><strong>Badia de Tossa</strong><small class="anchorage-advice" data-anchorage-advice="tossa">—</small></div>
+            </article>
+
+        </div>
+
+        <div class="anchorage-map-wrap">
+            <div class="anchorage-map-header">
+                <div class="anchorage-map-title">
+                    <span class="marine-label" data-i18n="anchorage_map_label">MAPA DE FONDEJOS</span>
+                    <h4 data-i18n="anchorage_map_title">Platja d’Aro → Tossa de Mar</h4>
+                </div>
+                <span class="anchorage-map-hint" data-i18n="anchorage_map_hint">Toca un punt per veure’n la protecció</span>
+            </div>
+            <div id="anchorage-map" data-i18n-attr="aria-label:anchorage_map_aria" aria-label="Mapa dels fondejos entre Platja d’Aro i Tossa de Mar"></div>
+            <div class="anchorage-map-legend">
+                <span><i class="legend-dot legend-good"></i> <span data-i18n="anchorage_map_legend_good">Fondeig recomanat</span></span>
+                <span><i class="legend-dot legend-conditional"></i> <span data-i18n="anchorage_map_legend_conditional">Segons el vent</span></span>
+                <span><i class="legend-dot legend-caution"></i> <span data-i18n="anchorage_map_legend_caution">Exposat / capacitat limitada</span></span>
+                <span><i class="legend-dot legend-no-anchor"></i> <span data-i18n="anchorage_map_legend_no_anchor">No fondejar / zona restringida</span></span>
+            </div>
+        </div>
+
+        <div class="herbarium-map-wrap" style="width:100%;margin:30px auto 0;border:1px solid rgba(225,177,58,.24);background:rgba(255,255,255,.035);border-radius:18px;overflow:hidden;">
+            <div style="padding:20px 22px 16px;text-align:center;">
+                <span class="marine-label">CARTOGRAFIA OFICIAL</span>
+                <h4 style="margin:6px 0 7px;font-family:Georgia,serif;font-size:22px;font-weight:400;color:#fff;">Herbassars marins · Posidònia i altres fanerògames</h4>
+                <p style="margin:0;color:rgba(255,255,255,.58);font-size:11px;letter-spacing:.08em;text-transform:uppercase;">Mapa independent de consulta de la Generalitat de Catalunya</p>
+            </div>
+            <div style="width:100%;height:560px;min-height:420px;background:#dbe7e9;">
+                <iframe
+                    title="Cartografia oficial dels herbassars marins de Catalunya"
+                    src="https://www.google.com/maps/d/embed?mid=18WgsmikuaQhnTd5FDjZrQmvjZyim6LM&amp;hl=ca&amp;ll=41.75%2C3.0&amp;z=11"
+                    style="display:block;width:100%;height:100%;border:0;"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <p style="margin:0;padding:10px 16px 13px;color:rgba(255,255,255,.58);font-size:10px;line-height:1.5;text-align:center;">
+                Cartografia informativa dels herbassars marins coneguts. Consulta sempre la normativa i les indicacions locals abans de fondejar.
+                <a href="https://gen.cat/mapaherbassarsmarins" target="_blank" rel="noopener" style="color:#d9b66d;">Obrir mapa oficial</a>
+            </p>
+        </div>
+
+        <div class="anchorage-coverage">
+            <span data-i18n="anchorage_map_route">TRAM PLATJA D’ARO → TOSSA DE MAR</span>
+            <span data-i18n="anchorage_map_count">16 punts de fondeig i parada</span>
+        </div>
+
+        <div class="anchorage-note"
+             data-i18n="anchorage_note">
+            Recomanació orientativa. Abans de fondejar, comprova sempre les condicions reals,
+            les zones abalisades, les restriccions vigents i la seguretat de l'ancoratge.
+        </div>
+
+        <div class="anchorage-source">
+            <span data-i18n="anchorage_source">
+                Criteris basats en informació nàutica de Ports de la Costa Brava.
+            </span>
+        </div>
+
+    </div>
+
+    <!-- RADAR DE VIENTO -->
+
+    <div class="wind-radar">
+
+        <div class="wind-radar-header">
+
+            <div>
+                <h3 class="wind-radar-title" data-i18n="marine_wind_radar_title">
+                    Radar de vent
+                </h3>
+
+                <p class="wind-radar-intro" data-i18n="marine_wind_radar_intro">
+                    Visualització en temps real de la circulació del vent al voltant de Canyet · Rosamar.
+                </p>
+            </div>
+
+            <span class="wind-radar-badge" data-i18n="marine_wind_radar_badge">
+                VENT · EN DIRECTE
+            </span>
+
+        </div>
+
+        <div class="wind-radar-frame">
+
+            <iframe
+                title="Radar de vent a Canyet · Rosamar"
+                src="https://embed.windy.com/embed2.html?lat=41.7596&lon=2.98205&zoom=10&level=surface&overlay=wind&menu=&message=false&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=true&detailLat=41.7596&detailLon=2.98205&metricWind=default&metricTemp=default&radarRange=-1"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+        <p class="wind-radar-note" data-i18n="marine_wind_radar_note">
+            Font cartogràfica i meteorològica: Windy. La informació es mostra com a suport orientatiu i pot variar segons l'actualització de les dades.
+        </p>
+
+    </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================================================
+     CONTACTO
+     ========================================================= -->
+
+<section id="contacto"
+         class="section section-light">
+
+<div class="container">
+
+    <span class="section-kicker"
+          data-i18n="contact_kicker">
+        CONTACTE
+    </span>
+
+    <h2 data-i18n="contact_title">
+        Parlem
+    </h2>
+
+    <p data-i18n="contact_text">
+        Canyet no és només un lloc. És una manera de viure el mar.
+    Si vols formar part d'ella, som aquí per escoltar-te.
+    </p>
+
+
+    <div class="contact-info">
+
+        <p>
+            <strong>
+                Club Nàutic Canyet
+            </strong>
+        </p>
+
+        <p>
+            Rosamar · Costa Brava
+        </p>
+
+        <p>
+            <a href="mailto:info@clubnauticcanyet.com">
+                info@clubnauticcanyet.com
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer class="footer">
+
+<div class="container">
+
+    <p>
+        © 2026 Club Nàutic Canyet · Rosamar · Costa Brava
+    </p>
+
+    <p>
+        Club Nàutic Canyet
+    </p>
+    <div class="footer-social">
+        <a href="https://www.facebook.com/clubnauticcanyet/?locale=zh_CN" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+        <span>·</span>
+        <a href="https://www.instagram.com/cncanyet/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+    </div>
+
+</div>
+
+</footer>
+
+
+
+<script>
+
+/* =========================================================
+   TRADUCCIONES
+   ========================================================= */
+
+const translations = {
+
+
+ca: {
+
+nav_inicio:"INICI",
+nav_club:"EL CLUB",
+nav_actividades:"ACTIVITATS",
+nav_mar:"MAR I TEMPS",
+nav_contacto:"CONTACTE",
+
+hero_kicker:"CLUB NÀUTIC CANYET",
+hero_title:"MAR, NATURA<br>I COMUNITAT",
+hero_text:"Un espai únic al cor de la Costa Brava",
+
+quick_club:"EL CLUB",
+quick_club_text:"Valors, comunitat i compromís amb l’entorn",
+
+quick_activities:"ACTIVITATS",
+quick_activities_text:"Sortides especials i experiències al mar",
+
+quick_members:"SOCIS",
+quick_members_text:"Informació privada, avisos i documentació",
+
+quick_weather:"MAR I TEMPS",
+quick_weather_text:"Estat de la mar, vent i previsió a Canyet",
+
+club_kicker:"EL CLUB",
+club_title:"Una comunitat amb identitat pròpia",
+club_community_stat:"COMUNITAT",
+club_community_stat_label:"Costa Brava",
+club_year_label:"Any de constitució",
+club_members_label:"Socis/es actuals",
+club_nonprofit:"SENSE ÀNIM",
+club_nonprofit_sub:"DE LUCRE",
+club_text_1:"El Club Nàutic Canyet és una comunitat que comparteix el respecte pel Mediterrani i la cura de l’entorn de Cala Canyet. Un espai per conviure i gaudir de la Costa Brava amb responsabilitat.",
+club_text_2:"Més que un espai per a la navegació, el club és un punt de trobada entre persones unides per la passió pel Mediterrani i pel privilegiat entorn de la Costa Brava.",
+
+club_foundation_title:"Entorn",
+club_foundation_text:"Respecte per la natura i pel paisatge de Cala Canyet.",
+club_values_title:"Valors",
+club_values_text:"Respecte pel mar, convivència, natura i una manera responsable de gaudir de la Costa Brava.",
+club_community_title:"Comunitat",
+club_community_text:"Un club pensat per compartir experiències i mantenir viu l’esperit comunitari de Canyet.",
+
+activities_kicker:"ACTIVITATS",
+activities_title:"Experiències per viure el mar",
+activities_intro:"Sortides especials per gaudir de la Costa Brava d'una manera diferent.",
+
+fireworks_title:"Focs artificials",
+fireworks_text:"Una sortida especial en embarcació per contemplar els focs artificials de Sant Feliu de Guíxols des del mar.",
+fireworks_place:"Sant Feliu de Guíxols · des del mar",
+
+eclipse_title:"Sortida per veure l'eclipsi",
+eclipse_text:"Una sortida especial per viure l'eclipsi des del mar davant de Canyet · Rosamar.",
+
+date_label:"DATA",
+place_label:"EXPERIÈNCIA",
+departure_label:"SORTIDA",
+departure_place_label:"SORTIDA DES DE",
+departure_place:"Camp de boies",
+route_label:"NAVEGACIÓ",
+
+
+
+marine_kicker:"MAR I TEMPS",
+marine_intro:"Estat actual de la mar, vent i condicions meteorològiques a Canyet · Rosamar.",
+marine_temperature:"TEMPERATURA",
+marine_wave:"ESTAT DE LA MAR",
+marine_wind:"VENT",
+marine_direction:"DIRECCIÓ DEL VENT",
+marine_forecast_title:"Previsió marítima",
+marine_wind_radar_title:"Radar de vent",
+marine_wind_radar_intro:"Visualització en temps real de la circulació del vent al voltant de Canyet · Rosamar.",
+marine_wind_radar_badge:"VENT · EN DIRECTE",
+marine_wind_radar_note:"Font cartogràfica i meteorològica: Windy. La informació es mostra com a suport orientatiu i pot variar segons l'actualització de les dades.",
+anchorage_title:"On fondejar avui?",
+anchorage_intro:"Una orientació de fondeig segons el vent i l'estat de la mar.",
+anchorage_live:"DADES EN DIRECTE",
+anchorage_calculating:"CALCULANT RECOMANACIÓ...",
+anchorage_canyet_note:"Bon abric amb Tramuntana i Gregal",
+anchorage_giverola_note:"Alternativa amb Tramuntana",
+anchorage_futadera_note:"Especialment favorable amb Garbí",
+anchorage_salions_note:"No és la primera opció amb mar oberta",
+anchorage_note:"Recomanació orientativa. Abans de fondejar, comprova sempre les condicions reals, les zones abalisades, les restriccions vigents i la seguretat de l'ancoratge.",
+anchorage_source:"Criteris basats en informació nàutica de Ports de la Costa Brava.",
+anchorage_list_sa_conca:"Fondeig davant la platja · valorar la mar local",
+anchorage_list_sant_pol:"Fondeig exterior · respectar boies i zona de bany",
+anchorage_list_vigata:"Preferència per boies ecològiques · Posidonia",
+anchorage_list_white_buoys:"Amarratge amb boia · no tirar l'àncora dins el camp",
+anchorage_list_local:"—",
+anchorage_list_salionc:"Molt condicionada pel vent · millor amb vent de terra",
+anchorage_list_futadera:"Especialment favorable amb Garbí · evitar amb vents de nord",
+anchorage_list_giverola:"Bona alternativa amb Tramuntana · uns 5 m de fons",
+anchorage_list_pola:"Poca capacitat · exposada al Llevant",
+anchorage_list_bona:"Més recollida · exposada al Llevant",
+anchorage_list_tossa:"Possible amb Tramuntana · atenció als baixos",
+anchorage_map_label:"MAPA DE FONDEJOS",
+anchorage_map_title:"Platja d’Aro → Tossa de Mar",
+anchorage_map_hint:"Toca un punt per veure’n la protecció",
+anchorage_map_aria:"Mapa dels fondejos entre Platja d’Aro i Tossa de Mar",
+anchorage_map_legend_good:"Fondeig recomanat",
+anchorage_map_legend_conditional:"Segons el vent",
+anchorage_map_legend_caution:"Exposat / capacitat limitada",
+anchorage_map_legend_no_anchor:"No fondejar / zona restringida",
+anchorage_restrictions_label:"NO FONDEJAR",
+anchorage_restrictions_title:"Zones de bany, praderies, boies i perills",
+anchorage_restrictions_intro:"El mapa separa les zones on el fondeig està restringit o prohibit de les zones que simplement requereixen molta precaució.",
+anchorage_restriction_bathing_title:"ZONES DE BANY",
+anchorage_restriction_bathing_text:"Dins les zones abalisades no s'hi pot navegar ni fondejar. Sense abalisament, la franja de platja és de 200 m i la resta de costa de 50 m.",
+anchorage_restriction_seagrass_title:"PRADERIES",
+anchorage_restriction_seagrass_text:"No fondejar sobre Posidonia oceanica o Cymodocea nodosa. Només s'admeten sistemes de baix impacte autoritzats.",
+anchorage_restriction_buoys_title:"CAMPS DE BOIES",
+anchorage_restriction_buoys_text:"No tirar l'àncora dins un camp de boies ni travessar-ne la zona d'amarrament. Utilitza la boia autoritzada corresponent.",
+anchorage_restriction_hazards_title:"ROQUES I BAIXOS",
+anchorage_restriction_hazards_text:"No és una prohibició general per si sola, però són zones inadequades o perilloses per a l'àncora. Cal deixar marge de seguretat.",
+anchorage_restriction_sa_conca:"No dins la zona de bany davant la platja; el fondeig s'ha de fer fora de la zona abalisada.",
+anchorage_restriction_sant_pol:"Zona de bany + camp de boies + zona de protecció de Cymodocea. No fondejar dins aquestes àrees.",
+anchorage_restriction_canyet:"Hi ha praderies de Posidonia al voltant de la cala: prioritzar les boies de fondeig i evitar l'àncora sobre la praderia.",
+anchorage_restriction_futadera:"Respectar la zona de bany i evitar roques o baixos. Buscar només fons segur i net d'obstacles.",
+anchorage_restriction_giverola:"Zona de bany i presència de praderia de Posidonia. Respectar les boies i no ancorar sobre la praderia.",
+anchorage_restriction_pola:"Camp de boies regulat i praderia de Posidonia: utilitzar l'amarratge autoritzat i no fondejar sobre la praderia.",
+anchorage_restriction_bona:"Capacitat molt limitada i fons amb roca; evitar els baixos i la zona de bany.",
+anchorage_restriction_tossa:"Respectar les zones de bany i el camp de boies. Atenció especial als baixos prop de l'illa de la Palma.",
+anchorage_restrictions_foot:"Abans de fondejar, prevalen sempre les boies, balises, cartes nàutiques i instruccions de les autoritats marítimes. Criteri de protecció de fanerògames: normativa estatal vigent.",
+anchorage_map_route:"TRAM PLATJA D’ARO → TOSSA DE MAR",
+anchorage_map_count:"16 punts de fondeig i parada",
+anchorage_popup_mooring:"Fondeig",
+anchorage_popup_good_shelter:"Bon abric",
+anchorage_popup_wind_dependent:"Segons el vent",
+anchorage_popup_exposed:"Exposat",
+anchorage_popup_local:"Punt habitual de fondeig",
+anchorage_popup_local_spot:"Valoració segons el vent i l’estat de la mar. Comprovar sempre el fons, les zones de bany i les restriccions vigents.",
+anchorage_popup_vigata:"Cala protegida segons les condicions locals. Ports Costa Brava recomana el fondeig amb boies ecològiques; davant hi ha una important pradera de Posidonia.",
+anchorage_popup_white_buoys:"Zona de boies: utilitzar el sistema d’amarratge corresponent i no tirar l’àncora dins del camp de boies.",
+anchorage_popup_salionc:"Cala molt condicionada pel vent: especialment dependent del vent de terra.",anchorage_popup_sa_conca:"Cala profunda i envoltada de pins. Fondeig davant la platja; valorar sempre la mar local.",
+anchorage_popup_sant_pol:"Fondeig només fora del camp de boies i de la zona de bany abalisada; respectar també la zona de protecció de Cymodocea.",
+anchorage_popup_futadera:"Especialment favorable amb Garbí. Cal evitar-la amb vents de nord.",
+anchorage_popup_giverola:"Uns 5 m de fons. Alternativa protegida de la Tramuntana; respectar la zona de bany, les boies i la praderia de Posidonia.",
+anchorage_popup_pola:"Fondeig de poca capacitat i exposat al Llevant. Camp de boies regulat: no fondejar sobre la praderia de Posidonia.",
+anchorage_popup_bona:"Més recollida que Pola; exposada al Llevant. Possibilitat de cap a terra.",
+anchorage_popup_tossa:"Possible amb Tramuntana en la zona sorrenca indicada per Ports; respectar les zones de bany, el camp de boies i els baixos prop de l’illa de la Palma.",
+anchorage_popup_footer:"Club Nàutic Canyet · informació orientativa",
+
+contact_kicker:"CONTACTE",
+contact_title:"Parlem",
+contact_text:"Canyet no és només un lloc. És una manera de viure el mar. Si vols formar-ne part, som aquí per escoltar-te."
+
+},
+
+
+es: {
+
+nav_inicio:"INICIO",
+nav_club:"EL CLUB",
+nav_actividades:"ACTIVIDADES",
+nav_mar:"MAR Y TIEMPO",
+nav_contacto:"CONTACTO",
+
+hero_kicker:"CLUB NÀUTIC CANYET",
+hero_title:"MAR, NATURALEZA<br>Y COMUNIDAD",
+hero_text:"Un espacio único en el corazón de la Costa Brava",
+
+quick_club:"EL CLUB",
+quick_club_text:"Valores, comunidad y compromiso con el entorno",
+quick_activities:"ACTIVIDADES",
+quick_activities_text:"Salidas especiales y experiencias en el mar",
+quick_members:"SOCIOS",
+quick_members_text:"Información privada, avisos y documentación",
+quick_weather:"MAR Y TIEMPO",
+quick_weather_text:"Estado del mar, viento y previsión en Canyet",
+
+club_kicker:"EL CLUB",
+club_title:"Una comunidad con identidad propia",
+club_community_stat:"COMUNIDAD",
+club_community_stat_label:"Costa Brava",
+club_year_label:"Año de constitución",
+club_members_label:"Socios/as actuales",
+club_nonprofit:"SIN ÁNIMO",
+club_nonprofit_sub:"DE LUCRO",
+club_text_1:"El Club Nàutic Canyet es una comunidad que comparte el respeto por el Mediterráneo y el cuidado del entorno de Cala Canyet. Un espacio para convivir y disfrutar de la Costa Brava con responsabilidad.",
+club_text_2:"Más que un espacio para la navegación, el club es un punto de encuentro entre personas unidas por la pasión por el Mediterráneo y por el privilegiado entorno de la Costa Brava.",
+club_foundation_title:"Entorno",
+club_foundation_text:"Respeto por la naturaleza y el paisaje de Cala Canyet.",
+club_values_title:"Valores",
+club_values_text:"Respeto por el mar, convivencia, naturaleza y una forma responsable de disfrutar de la Costa Brava.",
+club_community_title:"Comunidad",
+club_community_text:"Un club pensado para compartir experiencias y mantener vivo el espíritu comunitario de Canyet.",
+
+activities_kicker:"ACTIVIDADES",
+activities_title:"Experiencias para vivir el mar",
+activities_intro:"Salidas especiales para disfrutar de la Costa Brava de una manera diferente.",
+fireworks_title:"Fuegos artificiales",
+fireworks_text:"Una salida especial en embarcación para contemplar los fuegos artificiales de Sant Feliu de Guíxols desde el mar.",
+fireworks_place:"Sant Feliu de Guíxols · desde el mar",
+eclipse_title:"Salida para ver el eclipse",
+eclipse_text:"Una salida especial para vivir el eclipse desde el mar frente a Canyet · Rosamar.",
+date_label:"FECHA",
+place_label:"EXPERIENCIA",
+departure_label:"SALIDA",
+departure_place_label:"SALIDA DESDE",
+departure_place:"Campo de boyas",
+route_label:"NAVEGACIÓN",
+
+
+
+marine_kicker:"MAR Y TIEMPO",
+marine_intro:"Estado actual del mar, viento y condiciones meteorológicas en Canyet · Rosamar.",
+marine_temperature:"TEMPERATURA",
+marine_wave:"ESTADO DEL MAR",
+marine_wind:"VIENTO",
+marine_direction:"DIRECCIÓN DEL VIENTO",
+marine_forecast_title:"Previsión marítima",
+marine_wind_radar_title:"Radar de viento",
+marine_wind_radar_intro:"Visualización en tiempo real de la circulación del viento alrededor de Canyet · Rosamar.",
+marine_wind_radar_badge:"VIENTO · EN DIRECTO",
+marine_wind_radar_note:"Fuente cartográfica y meteorológica: Windy. La información se muestra como apoyo orientativo y puede variar según la actualización de los datos.",
+anchorage_title:"¿Dónde fondear hoy?",
+anchorage_intro:"Una orientación de fondeo según el viento y el estado de la mar.",
+anchorage_live:"DATOS EN DIRECTO",
+anchorage_calculating:"CALCULANDO RECOMENDACIÓN...",
+anchorage_canyet_note:"Buen abrigo con Tramontana y Gregal",
+anchorage_giverola_note:"Alternativa con Tramontana",
+anchorage_futadera_note:"Especialmente favorable con Garbí",
+anchorage_salions_note:"No es la primera opción con mar abierta",
+anchorage_note:"Recomendación orientativa. Antes de fondear, comprueba siempre las condiciones reales, las zonas balizadas, las restricciones vigentes y la seguridad del anclaje.",
+anchorage_source:"Criterios basados en información náutica de Ports de la Costa Brava.",
+anchorage_list_sa_conca:"Fondeo frente a la playa · valorar el estado del mar",
+anchorage_list_sant_pol:"Fondeo exterior · respetar boyas y zona de baño",
+anchorage_list_vigata:"Preferencia por boyas ecológicas · Posidonia",
+anchorage_list_white_buoys:"Amarre con boya · no echar el ancla dentro del campo",
+anchorage_list_local:"—",
+anchorage_list_salionc:"Muy condicionada por el viento · mejor con viento de tierra",
+anchorage_list_futadera:"Especialmente favorable con Garbí · evitar vientos del norte",
+anchorage_list_giverola:"Buena alternativa con Tramontana · unos 5 m de fondo",
+anchorage_list_pola:"Poca capacidad · expuesta al Levante",
+anchorage_list_bona:"Más recogida · expuesta al Levante",
+anchorage_list_tossa:"Posible con Tramontana · atención a los bajos",
+anchorage_map_label:"MAPA DE FONDEOS",
+anchorage_map_title:"Platja d’Aro → Tossa de Mar",
+anchorage_map_hint:"Toca un punto para ver su protección",
+anchorage_map_aria:"Mapa de los fondeos entre Platja d’Aro y Tossa de Mar",
+anchorage_map_legend_good:"Fondeo recomendado",
+anchorage_map_legend_conditional:"Según el viento",
+anchorage_map_legend_caution:"Expuesto / capacidad limitada",
+anchorage_map_legend_no_anchor:"No fondear / zona restringida",
+anchorage_restrictions_label:"NO FONDEAR",
+anchorage_restrictions_title:"Zonas de baño, praderas, boyas y peligros",
+anchorage_restrictions_intro:"El mapa separa las zonas donde el fondeo está restringido o prohibido de las zonas que simplemente requieren mucha precaución.",
+anchorage_restriction_bathing_title:"ZONAS DE BAÑO",
+anchorage_restriction_bathing_text:"Dentro de las zonas balizadas no se puede navegar ni fondear. Sin balizamiento, la franja de playa es de 200 m y el resto de costa de 50 m.",
+anchorage_restriction_seagrass_title:"PRADERAS",
+anchorage_restriction_seagrass_text:"No fondear sobre Posidonia oceanica o Cymodocea nodosa. Solo se admiten sistemas de bajo impacto autorizados.",
+anchorage_restriction_buoys_title:"CAMPOS DE BOYAS",
+anchorage_restriction_buoys_text:"No echar el ancla dentro de un campo de boyas ni atravesar su zona de amarre. Utiliza la boya autorizada correspondiente.",
+anchorage_restriction_hazards_title:"ROCAS Y BAJOS",
+anchorage_restriction_hazards_text:"No es una prohibición general por sí sola, pero son zonas inadecuadas o peligrosas para el ancla. Hay que dejar margen de seguridad.",
+anchorage_restriction_sa_conca:"No dentro de la zona de baño frente a la playa; el fondeo debe hacerse fuera de la zona balizada.",
+anchorage_restriction_sant_pol:"Zona de baño + campo de boyas + zona de protección de Cymodocea. No fondear dentro de estas áreas.",
+anchorage_restriction_canyet:"Hay praderas de Posidonia alrededor de la cala: priorizar las boyas de fondeo y evitar el ancla sobre la pradera.",
+anchorage_restriction_futadera:"Respetar la zona de baño y evitar rocas o bajos. Buscar solo fondo seguro y limpio de obstáculos.",
+anchorage_restriction_giverola:"Zona de baño y presencia de pradera de Posidonia. Respetar las boyas y no anclar sobre la pradera.",
+anchorage_restriction_pola:"Campo de boyas regulado y pradera de Posidonia: utilizar el amarre autorizado y no fondear sobre la pradera.",
+anchorage_restriction_bona:"Capacidad muy limitada y fondo con roca; evitar los bajos y la zona de baño.",
+anchorage_restriction_tossa:"Respetar las zonas de baño y el campo de boyas. Atención especial a los bajos cerca de la isla de la Palma.",
+anchorage_restrictions_foot:"Antes de fondear, prevalecen siempre las boyas, balizas, cartas náuticas y las instrucciones de las autoridades marítimas. Criterio de protección de fanerógamas: normativa estatal vigente.",
+anchorage_map_route:"TRAMO PLATJA D’ARO → TOSSA DE MAR",
+anchorage_map_count:"16 puntos de fondeo y parada",
+anchorage_popup_mooring:"Fondeo",
+anchorage_popup_good_shelter:"Buen abrigo",
+anchorage_popup_wind_dependent:"Según el viento",
+anchorage_popup_exposed:"Expuesto",
+anchorage_popup_local:"Punto habitual de fondeo",
+anchorage_popup_local_spot:"Punto habitual de parada y fondeo de los socios. Comprobar siempre el fondo, las zonas de baño y las restricciones vigentes.",
+anchorage_popup_vigata:"Cala protegida según las condiciones locales. Ports Costa Brava recomienda el fondeo con boyas ecológicas; frente a ella hay una importante pradera de Posidonia.",
+anchorage_popup_white_buoys:"Zona de boyas: utilizar el sistema de amarre correspondiente y no echar el ancla dentro del campo de boyas.",
+anchorage_popup_salionc:"Cala muy condicionada por el viento: especialmente dependiente del viento de tierra.",anchorage_popup_sa_conca:"Cala profunda y rodeada de pinos. Fondeo frente a la playa; valorar siempre la mar local.",
+anchorage_popup_sant_pol:"Fondeo solo fuera del campo de boyas y de la zona de baño balizada; respetar también la zona de protección de Cymodocea.",
+anchorage_popup_futadera:"Especialmente favorable con Garbí. Debe evitarse con vientos de norte.",
+anchorage_popup_giverola:"Unos 5 m de fondo. Alternativa protegida de la Tramontana; respetar la zona de baño, las boyas y la pradera de Posidonia.",
+anchorage_popup_pola:"Fondeo de poca capacidad y expuesto al Llevant. Campo de boyas regulado: no fondear sobre la pradera de Posidonia.",
+anchorage_popup_bona:"Más recogida que Pola; expuesta al Llevant. Posibilidad de cabo a tierra.",
+anchorage_popup_tossa:"Posible con Tramontana. Fondo de arena; atención a bajos y ocupación estival.",
+anchorage_popup_footer:"Club Nàutic Canyet · información orientativa",
+
+contact_kicker:"CONTACTO",
+contact_title:"Hablemos",
+contact_text:"Canyet no es solo un lugar. Es una forma de vivir el mar. Si quieres formar parte, estamos aquí para escucharte."
+
+},
+
+
+fr: {
+
+nav_inicio:"ACCUEIL",
+nav_club:"LE CLUB",
+nav_actividades:"ACTIVITÉS",
+nav_mar:"MER ET MÉTÉO",
+nav_contacto:"CONTACT",
+
+hero_kicker:"CLUB NÀUTIC CANYET",
+hero_title:"MER, NATURE<br>ET COMMUNAUTÉ",
+hero_text:"Un lieu unique au cœur de la Costa Brava",
+
+quick_club:"LE CLUB",
+quick_club_text:"Valeurs, communauté et respect de l’environnement",
+quick_activities:"ACTIVITÉS",
+quick_activities_text:"Sorties spéciales et expériences en mer",
+quick_members:"MEMBRES",
+quick_members_text:"Informations privées, avis et documentation",
+quick_weather:"MER ET MÉTÉO",
+quick_weather_text:"État de la mer, vent et prévisions à Canyet",
+
+club_kicker:"LE CLUB",
+club_title:"Une communauté avec sa propre identité",
+club_community_stat:"COMMUNAUTÉ",
+club_community_stat_label:"Costa Brava",
+club_year_label:"Année de fondation",
+club_members_label:"Membres actuels",
+club_nonprofit:"SANS BUT",
+club_nonprofit_sub:"LUCRATIF",
+club_text_1:"Le Club Nàutic Canyet est une communauté qui partage le respect de la Méditerranée et la préservation de Cala Canyet. Un lieu pour vivre ensemble et profiter de la Costa Brava avec responsabilité.",
+club_text_2:"Plus qu'un espace de navigation, le club est un lieu de rencontre pour ceux qui partagent la passion de la Méditerranée et de l'environnement exceptionnel de la Costa Brava.",
+club_foundation_title:"Environnement",
+club_foundation_text:"Respect de la nature et du paysage de Cala Canyet.",
+club_values_title:"Valeurs",
+club_values_text:"Respect de la mer, convivialité, nature et manière responsable de profiter de la Costa Brava.",
+club_community_title:"Communauté",
+club_community_text:"Un club conçu pour partager des expériences et faire vivre l’esprit communautaire de Canyet.",
+
+activities_kicker:"ACTIVITÉS",
+activities_title:"Des expériences pour vivre la mer",
+activities_intro:"Des sorties spéciales pour profiter de la Costa Brava autrement.",
+fireworks_title:"Feux d'artifice",
+fireworks_text:"Une sortie spéciale en bateau pour admirer les feux d'artifice de Sant Feliu de Guíxols depuis la mer.",
+fireworks_place:"Sant Feliu de Guíxols · depuis la mer",
+eclipse_title:"Sortie pour observer l'éclipse",
+eclipse_text:"Une sortie spéciale pour vivre l'éclipse depuis la mer face à Canyet · Rosamar.",
+date_label:"DATE",
+place_label:"EXPÉRIENCE",
+departure_label:"DÉPART",
+departure_place_label:"DÉPART DE",
+departure_place:"Champ de bouées",
+route_label:"NAVIGATION",
+
+/* =========================================================
+   HISTOIRE CANYET · FRANÇAIS
+   ========================================================= */
+
+marine_kicker:"MER ET MÉTÉO",
+marine_intro:"État actuel de la mer, vent et conditions météorologiques à Canyet · Rosamar.",
+marine_temperature:"TEMPÉRATURE",
+marine_wave:"ÉTAT DE LA MER",
+marine_wind:"VENT",
+marine_direction:"DIRECTION DU VENT",
+marine_forecast_title:"Prévisions maritimes",
+marine_wind_radar_title:"Radar du vent",
+marine_wind_radar_intro:"Visualisation en temps réel de la circulation du vent autour de Canyet · Rosamar.",
+marine_wind_radar_badge:"VENT · EN DIRECT",
+marine_wind_radar_note:"Source cartographique et météorologique : Windy. Les informations sont fournies à titre indicatif et peuvent varier selon la mise à jour des données.",
+anchorage_title:"Où mouiller aujourd'hui ?",
+anchorage_intro:"Une orientation de mouillage selon le vent et l'état de la mer.",
+anchorage_live:"DONNÉES EN DIRECT",
+anchorage_calculating:"CALCUL DE LA RECOMMANDATION...",
+anchorage_canyet_note:"Bon abri par Tramuntana et Gregal",
+anchorage_giverola_note:"Alternative par Tramuntana",
+anchorage_futadera_note:"Particulièrement favorable par Garbí",
+anchorage_salions_note:"Pas le premier choix par mer ouverte",
+anchorage_note:"Recommandation indicative. Vérifiez toujours les conditions réelles, les zones balisées, les restrictions en vigueur et la sécurité du mouillage.",
+anchorage_source:"Critères basés sur les informations nautiques de Ports de la Costa Brava.",
+anchorage_list_sa_conca:"Mouillage devant la plage · vérifier l'état de la mer",
+anchorage_list_sant_pol:"Mouillage extérieur · respecter les bouées et la zone de baignade",
+anchorage_list_vigata:"Privilégier les bouées écologiques · Posidonie",
+anchorage_list_white_buoys:"Amarrage sur bouée · ne pas jeter l'ancre dans le champ",
+anchorage_list_local:"—",
+anchorage_list_salionc:"Très dépendante du vent · préférable avec vent de terre",
+anchorage_list_futadera:"Particulièrement favorable avec Garbí · éviter les vents du nord",
+anchorage_list_giverola:"Bonne alternative par Tramuntana · environ 5 m de fond",
+anchorage_list_pola:"Capacité limitée · exposée au Levant",
+anchorage_list_bona:"Plus abritée · exposée au Levant",
+anchorage_list_tossa:"Possible par Tramuntana · attention aux hauts-fonds",
+anchorage_map_label:"CARTE DES MOUILLAGES",
+anchorage_map_title:"Platja d’Aro → Tossa de Mar",
+anchorage_map_hint:"Touchez un point pour voir sa protection",
+anchorage_map_aria:"Carte des mouillages entre Platja d’Aro et Tossa de Mar",
+anchorage_map_legend_good:"Mouillage recommandé",
+anchorage_map_legend_conditional:"Selon le vent",
+anchorage_map_legend_caution:"Exposé / capacité limitée",
+anchorage_map_legend_no_anchor:"Mouillage interdit / zone réglementée",
+anchorage_restrictions_label:"PAS DE MOUILLAGE",
+anchorage_restrictions_title:"Zones de baignade, herbiers, bouées et dangers",
+anchorage_restrictions_intro:"La carte distingue les zones où le mouillage est réglementé ou interdit des zones qui exigent simplement une grande prudence.",
+anchorage_restriction_bathing_title:"ZONES DE BAIGNADE",
+anchorage_restriction_bathing_text:"Dans les zones balisées, la navigation et le mouillage sont interdits. Sans balisage, la bande de plage est de 200 m et le reste de la côte de 50 m.",
+anchorage_restriction_seagrass_title:"HERBIERS",
+anchorage_restriction_seagrass_text:"Ne pas mouiller sur Posidonia oceanica ou Cymodocea nodosa. Seuls les systèmes à faible impact autorisés sont admis.",
+anchorage_restriction_buoys_title:"CHAMPS DE BOUÉES",
+anchorage_restriction_buoys_text:"Ne pas jeter l'ancre dans un champ de bouées ni traverser sa zone d'amarrage. Utiliser la bouée autorisée correspondante.",
+anchorage_restriction_hazards_title:"ROCHERS ET HAUTS-FONDS",
+anchorage_restriction_hazards_text:"Ce n'est pas une interdiction générale en soi, mais ce sont des zones inadaptées ou dangereuses pour l'ancre. Garder une marge de sécurité.",
+anchorage_restriction_sa_conca:"Pas dans la zone de baignade devant la plage ; mouiller à l'extérieur de la zone balisée.",
+anchorage_restriction_sant_pol:"Zone de baignade + champ de bouées + zone de protection de Cymodocea. Pas de mouillage dans ces zones.",
+anchorage_restriction_canyet:"Des herbiers de Posidonia entourent la crique : privilégier les bouées et éviter l'ancre sur l'herbier.",
+anchorage_restriction_futadera:"Respecter la zone de baignade et éviter les rochers ou hauts-fonds. Chercher un fond sûr et dégagé.",
+anchorage_restriction_giverola:"Zone de baignade et présence d'un herbier de Posidonia. Respecter les bouées et ne pas ancrer sur l'herbier.",
+anchorage_restriction_pola:"Champ de bouées réglementé et herbier de Posidonia : utiliser l'amarrage autorisé et ne pas mouiller sur l'herbier.",
+anchorage_restriction_bona:"Capacité très limitée et fond rocheux ; éviter les hauts-fonds et la zone de baignade.",
+anchorage_restriction_tossa:"Respecter les zones de baignade et le champ de bouées. Attention particulière aux hauts-fonds près de l'île de la Palma.",
+anchorage_restrictions_foot:"Avant de mouiller, les bouées, balises, cartes nautiques et instructions des autorités maritimes prévalent toujours. Protection des herbiers : réglementation nationale en vigueur.",
+anchorage_map_route:"SECTEUR PLATJA D’ARO → TOSSA DE MAR",
+anchorage_map_count:"16 points de mouillage et d’arrêt",
+anchorage_popup_mooring:"Mouillage",
+anchorage_popup_good_shelter:"Bon abri",
+anchorage_popup_wind_dependent:"Selon le vent",
+anchorage_popup_exposed:"Exposé",
+anchorage_popup_local:"Point de mouillage habituel",
+anchorage_popup_local_spot:"Point de mouillage. Vérifier toujours le fond, les zones de baignade et les restrictions en vigueur.",
+anchorage_popup_vigata:"Crique protégée selon les conditions locales. Ports Costa Brava recommande le mouillage sur bouées écologiques ; une importante prairie de Posidonia se trouve devant la crique.",
+anchorage_popup_white_buoys:"Zone de bouées : utiliser le système d’amarrage correspondant et ne pas jeter l’ancre dans le champ de bouées.",
+anchorage_popup_salionc:"Crique très dépendante du vent : particulièrement dépendante du vent de terre.",anchorage_popup_sa_conca:"Crique profonde entourée de pins. Mouillage devant la plage ; évaluer toujours l’état de la mer.",
+anchorage_popup_sant_pol:"Mouillage uniquement à l’extérieur du champ de bouées et de la zone de baignade balisée ; respecter aussi la zone de protection de Cymodocea.",
+anchorage_popup_futadera:"Particulièrement favorable par Garbí. À éviter avec les vents de nord.",
+anchorage_popup_giverola:"Environ 5 m de fond. Alternative protégée de la Tramuntana ; respecter la zone de baignade, les bouées et l’herbier de Posidonia.",
+anchorage_popup_pola:"Mouillage de faible capacité et exposé au Llevant. Champ de bouées réglementé : ne pas mouiller sur l’herbier de Posidonia.",
+anchorage_popup_bona:"Plus abritée que Pola ; exposée au Llevant. Possibilité de ligne à terre.",
+anchorage_popup_tossa:"Possible par Tramuntana dans la zone sableuse indiquée par Ports ; respecter les zones de baignade, le champ de bouées et les hauts-fonds près de l’île de la Palma.",
+anchorage_popup_footer:"Club Nàutic Canyet · information indicative",
+
+contact_kicker:"CONTACT",
+contact_title:"Parlons-en",
+contact_text:"Canyet est plus qu’un lieu. C’est une façon de vivre la mer. Si vous souhaitez en faire partie, nous sommes à votre écoute."
+
+}
+,
+en: {
+nav_inicio:"HOME",
+nav_club:"THE CLUB",
+nav_actividades:"ACTIVITIES",
+nav_mar:"SEA & WEATHER",
+nav_contacto:"CONTACT",
+hero_kicker:"CLUB NÀUTIC CANYET",
+hero_title:"SEA, NATURE<br>& COMMUNITY",
+hero_text:"A unique place in the heart of the Costa Brava",
+quick_club:"THE CLUB",
+quick_club_text:"Values, community and care for the coast",
+quick_activities:"ACTIVITIES",
+quick_activities_text:"Special outings and experiences at sea",
+quick_weather:"SEA & WEATHER",
+quick_weather_text:"Sea conditions, wind and forecast in Canyet",
+club_kicker:"THE CLUB",
+club_title:"A community with its own identity",
+club_community_stat:"COMMUNITY",
+club_community_stat_label:"Costa Brava",
+club_year_label:"Year founded",
+club_members_label:"Current members",
+club_nonprofit:"NON-PROFIT",
+club_nonprofit_sub:"ORGANISATION",
+club_text_1:"Club Nàutic Canyet is a community that shares respect for the Mediterranean and care for Cala Canyet. A place to connect and enjoy the Costa Brava responsibly.",
+club_text_2:"More than a place for boating, the club is a meeting point for people united by their passion for the Mediterranean and the privileged surroundings of the Costa Brava.",
+club_foundation_title:"The coast",
+club_foundation_text:"Respect for the nature and landscape of Cala Canyet.",
+club_values_title:"Our values",
+club_values_text:"Respect for the sea, community, nature and a responsible way to enjoy the Costa Brava.",
+club_community_title:"Community",
+club_community_text:"A club created to share experiences and keep Canyet’s community spirit alive.",
+activities_kicker:"ACTIVITIES",
+activities_title:"Experiences at sea",
+activities_intro:"Special outings and activities organised by the Club.",
+marine_kicker:"SEA & WEATHER",
+marine_intro:"Current sea, wind and weather conditions in Canyet · Rosamar.",
+marine_temperature:"TEMPERATURE",
+marine_wave:"SEA STATE",
+marine_wind:"WIND",
+marine_direction:"WIND DIRECTION",
+marine_forecast_title:"Forecast",
+anchorage_title:"Where to anchor today?",
+anchorage_intro:"Anchoring guidance based on wind and sea conditions.",
+anchorage_live:"LIVE DATA",
+anchorage_calculating:"CALCULATING RECOMMENDATION…",
+anchorage_map_label:"ANCHORING MAP",
+anchorage_map_title:"Platja d’Aro → Tossa de Mar",
+anchorage_map_hint:"SELECT A POINT TO VIEW SHELTER",
+anchorage_map_legend_good:"Favourable anchorage",
+anchorage_map_legend_conditional:"Depending on conditions",
+anchorage_map_legend_caution:"Exposed / limited capacity",
+anchorage_map_legend_no_anchor:"No anchoring / restricted area",
+marine_wind_radar_title:"Wind map",
+marine_wind_radar_intro:"Explore wind conditions in the area.",
+marine_wind_radar_badge:"LIVE MAP",
+marine_wind_radar_note:"Weather information is indicative and may vary with each update.",
+contact_kicker:"CONTACT",
+contact_title:"Get in touch",
+contact_text:"Canyet is more than a place. It is a way of life by the sea. If you would like to be part of it, we are here to listen."
+}
+
+};
+
+
+/* =========================================================
+   CAMBIO IDIOMA
+   ========================================================= */
+
+function changeLanguage(language) {
+
+    localStorage.setItem(
+        "clubLanguage",
+        language
+    );
+
+    document.documentElement.lang =
+        language;
+
+    document
+        .querySelectorAll("[data-i18n]")
+        .forEach(element => {
+
+            const key =
+                element.getAttribute(
+                    "data-i18n"
+                );
+
+            if (
+                translations[language] &&
+                translations[language][key]
+            ) {
+
+                element.innerHTML =
+                    translations[language][key];
+
+            }
+
+        });
+
+    document
+        .querySelectorAll("[data-i18n-attr]")
+        .forEach(element => {
+            const spec = element.getAttribute("data-i18n-attr") || "";
+            const [attribute, key] = spec.split(":");
+            if (attribute && key && translations[language] && translations[language][key]) {
+                element.setAttribute(attribute, translations[language][key]);
+            }
+        });
+
+    if (typeof updateAnchorageMapPopups === "function") {
+        updateAnchorageMapPopups();
+    }
+
+    document
+        .querySelectorAll(
+            ".language-selector button"
+        )
+        .forEach(button => {
+
+            button.classList.remove(
+                "lang-active"
+            );
+
+        });
+
+    const activeButton =
+        document.querySelector(
+            '.language-selector button[onclick*="' +
+            language +
+            '"]'
+        );
+
+    if (activeButton) {
+
+        activeButton.classList.add(
+            "lang-active"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   PIN SOCIOS
+   ========================================================= */
+
+const MEMBER_PIN = "4729";
+
+
+function checkMemberPin() {
+
+    const input =
+        document.getElementById(
+            "members-pin"
+        );
+
+    const error =
+        document.getElementById(
+            "members-error"
+        );
+
+    const login =
+        document.getElementById(
+            "members-login"
+        );
+
+    const privateArea =
+        document.getElementById(
+            "members-private"
+        );
+
+    if (
+        input.value === MEMBER_PIN
+    ) {
+
+        login.style.display =
+            "none";
+
+        privateArea.style.display =
+            "block";
+
+        error.textContent =
+            "";
+
+        input.value =
+            "";
+
+    } else {
+
+        error.textContent =
+            "PIN incorrecte.";
+
+        input.value =
+            "";
+
+        input.focus();
+
+    }
+
+}
+
+
+function logoutMembers() {
+
+    document.getElementById(
+        "members-login"
+    ).style.display =
+        "block";
+
+    document.getElementById(
+        "members-private"
+    ).style.display =
+        "none";
+
+}
+
+
+/* =========================================================
+   MAR I TEMPS
+   ========================================================= */
+
+const CANYET_LAT = 41.7596;
+const CANYET_LON = 2.98205;
+
+
+/* NOMBRES CATALANES DEL VENT */
+
+function windDirectionCatalan(degrees) {
+
+    if (
+        degrees === null ||
+        degrees === undefined ||
+        Number.isNaN(degrees)
+    ) {
+        return "—";
+    }
+
+    const directions = [
+
+        "Tramuntana",
+        "Gregal",
+        "Llevant",
+        "Xaloc",
+        "Migjorn",
+        "Garbí",
+        "Ponent",
+        "Mestral"
+
+    ];
+
+    const index =
+        Math.round(
+            degrees / 45
+        ) % 8;
+
+    return directions[index];
+
+}
+
+
+/* ABREVIATURAS PARA PREVISIÓN */
+
+function windDirectionShort(degrees) {
+
+    if (
+        degrees === null ||
+        degrees === undefined ||
+        Number.isNaN(degrees)
+    ) {
+        return "—";
+    }
+
+    const directions = [
+        "N",
+        "NE",
+        "E",
+        "SE",
+        "S",
+        "SO",
+        "O",
+        "NO"
+    ];
+
+    return directions[
+        Math.round(
+            degrees / 45
+        ) % 8
+    ];
+
+}
+
+
+
+
+/* =========================================================
+   MAPA REAL DE FONDEJOS · PLATJA D’ARO → TOSSA
+   ========================================================= */
+
+/*
+ * PUNTS DE FONDEIG
+ * Les coordenades no són el centre de la platja: el marcador es col·loca
+ * dins l'espai de badia/fondeig, sobre l'aigua, per evitar que aparegui a terra.
+ * S'han contrastat les coordenades de les cales amb fonts cartogràfiques.
+ */
+const ANCHORAGE_POINTS = [
+    {id:'sa-conca', name:'Cala Sa Conca', lat:41.79645, lon:3.06125, type:'good', statusKey:'anchorage_popup_mooring', textKey:'anchorage_popup_sa_conca'},
+    {id:'sant-pol', name:'Platja de Sant Pol', lat:41.78895, lon:3.04905, type:'good', statusKey:'anchorage_popup_mooring', textKey:'anchorage_popup_sant_pol'},
+    {id:'concagats', name:'Cala de Concagats', lat:41.75445, lon:2.97525, type:'conditional', statusKey:'anchorage_popup_local', textKey:'anchorage_popup_local_spot'},
+    {id:'salionc', name:'Cala Salionç', lat:41.74755, lon:2.96585, type:'conditional', statusKey:'anchorage_popup_wind_dependent', textKey:'anchorage_popup_salionc'},
+    {id:'futadera', name:'Cala Futadera', lat:41.73715, lon:2.95815, type:'conditional', statusKey:'anchorage_popup_wind_dependent', textKey:'anchorage_popup_futadera'},
+    {id:'giverola', name:'Cala Giverola', lat:41.73615, lon:2.95380, type:'good', statusKey:'anchorage_popup_good_shelter', textKey:'anchorage_popup_giverola'},
+    {id:'pola', name:'Cala Pola', lat:41.73215, lon:2.95125, type:'caution', statusKey:'anchorage_popup_exposed', textKey:'anchorage_popup_pola'},
+    {id:'bona', name:'Cala Bona', lat:41.72970, lon:2.94775, type:'caution', statusKey:'anchorage_popup_exposed', textKey:'anchorage_popup_bona'},
+    {id:'tossa', name:'Badia de Tossa', lat:41.71885, lon:2.93810, type:'conditional', statusKey:'anchorage_popup_wind_dependent', textKey:'anchorage_popup_tossa'},
+    {id:'vigata', name:'Cala del Vigatà', lat:41.77370, lon:3.02505, type:'conditional', statusKey:'anchorage_popup_local', textKey:'anchorage_popup_vigata'},
+    {id:'boies-blanques', name:'Boies blanques', lat:41.77335, lon:3.02455, type:'conditional', statusKey:'anchorage_popup_mooring', textKey:'anchorage_popup_white_buoys'},
+    {id:'ses-mongetes', name:'Ses Mongetes', lat:41.76740, lon:3.00295, type:'conditional', statusKey:'anchorage_popup_local', textKey:'anchorage_popup_local_spot'},
+    {id:'musics', name:'Cala dels Músics', lat:41.76625, lon:3.00145, type:'conditional', statusKey:'anchorage_popup_local', textKey:'anchorage_popup_local_spot'},
+    {id:'rampells', name:'Cala dels Rampells', lat:41.76545, lon:3.00165, type:'conditional', statusKey:'anchorage_popup_local', textKey:'anchorage_popup_local_spot'},
+    {id:'bosc', name:"Cala d'en Bosc", lat:41.76465, lon:2.99985, type:'conditional', statusKey:'anchorage_popup_local', textKey:'anchorage_popup_local_spot'},
+    {id:'romaguer', name:'Cala Romaguer', lat:41.76295, lon:2.99785, type:'conditional', statusKey:'anchorage_popup_local', textKey:'anchorage_popup_local_spot'}
+];
+
+function currentAnchorageLanguage(){
+    return document.documentElement.lang || localStorage.getItem('clubLanguage') || 'ca';
+}
+
+function anchorageText(key){
+    const lang=currentAnchorageLanguage();
+    return (translations[lang] && translations[lang][key]) || (translations.ca && translations.ca[key]) || key;
+}
+
+function anchoragePopupHtml(p){
+    return `<div class="anchorage-map-popup"><strong>${p.name}</strong><div class="popup-status">${anchorageText(p.statusKey)}</div><p>${anchorageText(p.textKey)}</p><small>${anchorageText('anchorage_popup_footer')}</small></div>`;
+}
+
+function updateAnchorageMapPopups(){
+    Object.entries(anchorageMarkers).forEach(([id, marker])=>{
+        const point=ANCHORAGE_POINTS.find(p=>p.id===id);
+        if(point) marker.setPopupContent(anchoragePopupHtml(point));
+    });
+}
+
+let anchorageMap = null;
+let anchorageMarkers = {};
+
+function initAnchorageMap(){
+    const el=document.getElementById('anchorage-map');
+    if(!el || anchorageMap) return;
+    if(typeof L === 'undefined') return;
+
+    anchorageMap=L.map(el,{zoomControl:true,scrollWheelZoom:false});
+
+    const street=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+        maxZoom:19,
+        attribution:'&copy; OpenStreetMap contributors'
+    });
+
+    const satellite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+        maxZoom:19,
+        attribution:'Tiles &copy; Esri'
+    });
+
+    street.addTo(anchorageMap);
+    L.control.layers({'Mapa':street,'Satèl·lit':satellite},null,{collapsed:true,position:'topright'}).addTo(anchorageMap);
+
+    const bounds=[];
+    ANCHORAGE_POINTS.forEach(p=>{
+        const icon=L.divIcon({className:'',html:`<div class="anchorage-marker ${p.type}"><span>⚓</span></div>`,iconSize:[22,22],iconAnchor:[11,21],popupAnchor:[0,-19]});
+        const marker=L.marker([p.lat,p.lon],{icon}).addTo(anchorageMap);
+        marker.bindPopup(anchoragePopupHtml(p));
+        anchorageMarkers[p.id]=marker;
+        bounds.push([p.lat,p.lon]);
+    });
+    anchorageMap.fitBounds(bounds,{padding:[28,28]});
+}
+
+function focusAnchorageMap(id){
+    const marker=anchorageMarkers[id];
+    if(!marker || !anchorageMap) return;
+    anchorageMap.setView(marker.getLatLng(),13,{animate:true});
+    marker.openPopup();
+}
+
+function updateAnchorageMapSelection(selected){
+    ANCHORAGE_POINTS.forEach(p=>{
+        const marker=anchorageMarkers[p.id];
+        if(!marker) return;
+        const el=marker.getElement();
+        if(!el) return;
+        el.style.opacity = selected && p.id!==selected ? '0.48' : '1';
+        el.style.transform = selected===p.id ? 'scale(1.22)' : '';
+    });
+}
+
+function updateAnchorageListAdvice(selected, favorableIds=[], blockedAll=false, outingCaution=false){
+    const lang=currentAnchorageLanguage();
+    const labels={
+        ca:{good:"FAVORABLE ARA",primary:"OPCIÓ PRINCIPAL",bad:"NO RECOMANAT ARA",shelter:"ABRIC RELATIU"},
+        es:{good:"FAVORABLE AHORA",primary:"OPCIÓN PRINCIPAL",bad:"NO RECOMENDADO AHORA",shelter:"ABRIGO RELATIVO"},
+        fr:{good:"FAVORABLE MAINTENANT",primary:"OPTION PRINCIPALE",bad:"NON RECOMMANDÉ MAINTENANT",shelter:"ABRI RELATIF"}
+    }[lang] || {good:"FAVORABLE ARA",primary:"OPCIÓ PRINCIPAL",bad:"NO RECOMANAT ARA"};
+
+    const favorable = new Set(favorableIds || []);
+    document.querySelectorAll(".anchorage-item[data-anchorage]").forEach(item=>{
+        const id=item.dataset.anchorage;
+        const advice=item.querySelector(".anchorage-advice");
+        const dot=item.querySelector(".anchorage-dot");
+        if(!advice || !dot) return;
+
+        const good = !blockedAll && favorable.has(id);
+        const primary = good && selected === id;
+        advice.textContent = primary ? (outingCaution ? labels.shelter : labels.primary) : (good ? (outingCaution ? labels.shelter : labels.good) : labels.bad);
+        dot.classList.remove("anchorage-dot-good","anchorage-dot-watch","anchorage-dot-limit");
+        dot.classList.add(good ? "anchorage-dot-good" : "anchorage-dot-limit");
+    });
+}
+
+function updateAnchorageRecommendation(
+    windDegrees,
+    windSpeed,
+    waveHeight
+) {
+    const place = document.getElementById("anchorage-place");
+    const reason = document.getElementById("anchorage-reason");
+    const status = document.querySelector(".anchorage-status");
+    const wind = document.getElementById("anchorage-wind");
+    const wave = document.getElementById("anchorage-wave");
+    const box = document.getElementById("anchorage-recommendation");
+    const arrow = document.getElementById("anchorage-compass-arrow");
+
+    if (!place || !reason || !status || !box || windDegrees === undefined || windDegrees === null || Number.isNaN(windDegrees)) return;
+
+    const windName = windDirectionCatalan(windDegrees);
+    const shortName = windDirectionShort(windDegrees);
+    const speed = windSpeed !== undefined && windSpeed !== null ? Math.round(windSpeed) : null;
+    const waveValue = waveHeight !== undefined && waveHeight !== null ? Number(waveHeight) : null;
+
+    if (arrow) {
+        arrow.style.transform = `translate(-50%, -50%) rotate(${Number(windDegrees)}deg)`;
+        arrow.title = `Vent de ${windName}`;
+    }
+
+    wind.textContent = speed !== null ? `Vent ${windName} (${shortName}) · ${speed} km/h` : `Vent ${windName} (${shortName})`;
+    wave.textContent = waveValue !== null ? `Mar ${waveValue.toFixed(1)} m` : "Mar —";
+
+    // Criteris documentats per Ports Costa Brava per al tram Platja d'Aro → Tossa.
+    // Quan no hi ha una proteccio prou clara, no fem una recomanacio automatica.
+    const candidates = {
+        "giverola": { name: "Cala Giverola", good: [0,1,7], note: "Bona alternativa amb Tramuntana i vents de component nord; uns 5 m de fons." },
+        "futadera": { name: "Cala Futadera", good: [5], avoid: [0,7], note: "Especialment adequada amb Garbí; cal evitar-la amb vents de nord." },
+        "tossa": { name: "Badia de Tossa", good: [0], note: "Possibilitat de fondeig amb Tramuntana; atenció als baixos i a l'ocupació estival." },
+        "pola": { name: "Cala Pola", good: [5,6,7], avoid: [2], note: "Fondeig de poca capacitat i exposat al Llevant." },
+        "bona": { name: "Cala Bona", good: [5,6,7], avoid: [2], note: "Més recollida que Pola; pot permetre cap a terra. Exposada al Llevant." },
+        "sa-conca": { name: "Cala Sa Conca", good: [], note: "Fondeig davant la platja; valorar la mar local abans d'entrar." },
+        "sant-pol": { name: "Platja de Sant Pol", good: [0,1,7], avoid: [2,3,4,5], note: "Favorable amb vents del nord; mantenir-se fora de la zona de bany i del camp de boies." },
+        "salionc": { name: "Cala Salionç", good: [0,1,7], avoid: [2,3,4,5,6], note: "Només favorable quan el vent entra de terra; amb mar oberta no és una bona opció." },
+        "vigata": { name: "Cala del Vigatà", good: [0,1,7], note: "Favorable segons el vent, però el fondeig s'ha de fer al sistema de boies autoritzat; evitar l'herbari." },
+        "concagats": { name: "Cala de Concagats", good: [0,1,7], note: "Favorable amb vent de component nord; comprovar sempre el fons i la mar local." },
+        "ses-mongetes": { name: "Ses Mongetes", good: [0,1,7], note: "Favorable amb Tramuntana, Gregal o Mestral; comprovar el fons abans de fondejar." },
+        "musics": { name: "Cala dels Músics", good: [0,1,7], note: "Favorable amb vents del nord; comprovar el fons i la mar local." },
+        "rampells": { name: "Cala dels Rampells", good: [0,1,7], note: "Favorable amb vents del nord; comprovar el fons i mantenir distància de les roques." },
+        "bosc": { name: "Cala d'en Bosc", good: [0,1,7], note: "Favorable amb vents del nord; comprovar el fons abans d'ancorar." },
+        "romaguer": { name: "Cala Romaguer", good: [0,1,7], note: "Favorable amb vents del nord; comprovar el fons i la mar local." },
+        "boies-blanques": { name: "Boies blanques", good: [0,1,2,3,4,5,6,7], note: "Amarrament en boia: utilitzar la boia autoritzada i no tirar l'àncora dins del camp." }
+    };
+
+    const directionIndex = Math.round(Number(windDegrees) / 45) % 8;
+
+    /*
+     * LÓGICA DE RECOMENDACIÓN
+     *
+     * No descartamos una cala únicamente porque el viento venga de una
+     * dirección que no figure como "favorable". La dirección importa cuando
+     * el viento o la mar tienen entidad. Con viento muy débil y mar muy baja,
+     * se busca una opción generalista y se priorizan los fondeaderos mejor
+     * documentados, sin inventar una exposición que no existe en ese momento.
+     */
+    const candidatesOrder = [
+        "giverola", "sa-conca", "sant-pol", "bona", "pola", "tossa",
+        "concagats", "ses-mongetes", "musics", "rampells", "bosc",
+        "romaguer", "futadera", "salionc"
+    ];
+
+    // Punts que es poden considerar per a fondeig amb àncora.
+    // Vigatà i Boies blanques queden fora: són sistemes de boies/ecològics,
+    // no fondeig lliure amb àncora.
+    const anchorableIds = candidatesOrder.slice();
+
+    const calmWind = speed !== null && speed <= 10;
+    const calmSea = waveValue !== null && waveValue < 0.4;
+    const moderateWind = speed !== null && speed >= 20;
+    const roughSea = waveValue !== null && waveValue >= 1.0;
+    const strongWind = speed !== null && speed >= 30;
+    const veryRoughSea = waveValue !== null && waveValue >= 1.2;
+    // Valorem per separat les condicions de sortida i l'abric local de la cala.
+    const outingCaution = (waveValue !== null && waveValue >= 0.7) || moderateWind;
+
+    let selected = null;
+    let favorableIds = [];
+
+    if (strongWind || veryRoughSea) {
+        place.textContent = "Revisar abans de fondejar";
+        reason.textContent = "El vent o la mar són prou significatius perquè no sigui prudent fer una recomanació automàtica. Revisa les condicions locals i l'evolució prevista.";
+        status.textContent = "PRECAUCIÓ";
+        box.classList.remove("anchorage-good", "anchorage-watch", "anchorage-limit");
+        box.classList.add("anchorage-limit");
+    } else if (calmWind && calmSea) {
+        // Amb vent molt feble i mar baixa, la direcció per si sola no exclou
+        // una cala. Mostrem diverses alternatives realment comparables.
+        favorableIds = anchorableIds.filter(key => key !== "salionc");
+        selected = "giverola";
+        place.textContent = candidates[selected].name;
+        reason.textContent = "Vent i mar molt tranquils. Hi ha diverses opcions favorables ara; aquesta és l'opció principal. Mantén-te fora de zones de bany, praderies i camps de boies i comprova el fons abans de fondejar.";
+        status.textContent = "OPCIÓ PRINCIPAL";
+        box.classList.remove("anchorage-good", "anchorage-watch", "anchorage-limit");
+        box.classList.add("anchorage-good");
+    } else {
+        // En condicions més definides, classifiquem totes les cales que tenen
+        // una protecció coherent amb el vent actual. Això evita que només una
+        // cala aparegui com a vàlida quan n'hi ha diverses de similars.
+        favorableIds = candidatesOrder.filter(key => {
+            const c = candidates[key];
+            return c.good.includes(directionIndex) && !(c.avoid || []).includes(directionIndex);
+        });
+
+        // Amb vent/mar encara moderats, una cala no explícitament favorable
+        // pot continuar sent una alternativa si no està marcada com exposada.
+        if (!favorableIds.length && !moderateWind && !roughSea) {
+            favorableIds = candidatesOrder.filter(key => {
+                const c = candidates[key];
+                return !(c.avoid || []).includes(directionIndex) && key !== "salionc";
+            });
+        }
+
+        selected = favorableIds[0] || null;
+
+        if (selected) {
+            const c = candidates[selected];
+            place.textContent = c.name;
+            reason.textContent = outingCaution
+                ? `La cala pot oferir aquest abric relatiu (${c.note}) però les condicions generals a mar obert requereixen precaució. Valora l'estat real del mar, les ratxes i la previsió de tornada abans de sortir.`
+                : (favorableIds.length > 1
+                    ? `${c.note} També hi ha altres fondejadors favorables ara, indicats al llistat.`
+                    : c.note);
+            status.textContent = outingCaution ? "SORTIDA A VALORAR · PRECAUCIÓ" : "OPCIÓ PRINCIPAL";
+            box.classList.remove("anchorage-good", "anchorage-watch", "anchorage-limit");
+            box.classList.add(outingCaution ? "anchorage-watch" : "anchorage-good");
+        } else {
+            place.textContent = "Revisar el mapa de fondejos";
+            reason.textContent = `Amb ${windName}, la protecció depèn de la mar local. Consulta les opcions del tram abans de fondejar.`;
+            status.textContent = outingCaution ? "SORTIDA A VALORAR · PRECAUCIÓ" : "CONDICIONS A VALORAR";
+            box.classList.remove("anchorage-good", "anchorage-watch", "anchorage-limit");
+            box.classList.add("anchorage-watch");
+        }
+    }
+
+    const blockedAll = strongWind || veryRoughSea;
+    document.querySelectorAll(".anchorage-item").forEach(item => {
+        item.classList.remove("anchorage-item-active", "anchorage-item-muted");
+        if (selected && item.dataset.anchorage === selected) item.classList.add("anchorage-item-active");
+    });
+    updateAnchorageListAdvice(selected, favorableIds, blockedAll, outingCaution);
+    updateAnchorageMapSelection(selected);
+}
+
+/* ESTADO MAR */
+
+function seaState(height) {
+
+    if (
+        height === null ||
+        height === undefined
+    ) {
+        return "—";
+    }
+
+    if (height < .3)
+        return "Calma";
+
+    if (height < .7)
+        return "Suau";
+
+    if (height < 1.2)
+        return "Moderada";
+
+    if (height < 2)
+        return "Movida";
+
+    if (height < 3)
+        return "Fort";
+
+    return "Molt fort";
+
+}
+
+
+/* CARGAR DATOS */
+
+async function loadMarineWeather() {
+
+    const updateStamp = (text) => {
+        const el = document.querySelector('.marine-update');
+        if (el) {
+            el.innerHTML = '<span>●</span><span>' + text + '</span>';
+        }
+    };
+
+    const weatherURL =
+        'https://api.open-meteo.com/v1/forecast' +
+        '?latitude=' + encodeURIComponent(CANYET_LAT) +
+        '&longitude=' + encodeURIComponent(CANYET_LON) +
+        '&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m' +
+        '&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m' +
+        '&forecast_days=3' +
+        '&timezone=Europe%2FMadrid';
+
+    const marineURL =
+        'https://marine-api.open-meteo.com/v1/marine' +
+        '?latitude=' + encodeURIComponent(CANYET_LAT) +
+        '&longitude=' + encodeURIComponent(CANYET_LON) +
+        '&current=wave_height,wave_direction,wave_period,sea_surface_temperature' +
+        '&hourly=wave_height,wave_direction,wave_period,sea_surface_temperature' +
+        '&forecast_days=3' +
+        '&timezone=Europe%2FMadrid';
+
+    try {
+        /*
+         * IMPORTANTE:
+         * El tiempo atmosférico y el estado del mar se consultan por separado.
+         * Si una API falla, la otra sigue funcionando. Así los fondeos no quedan
+         * bloqueados por un fallo puntual de la API marina.
+         */
+        const weatherPromise = fetch(weatherURL, {cache:'no-store'}).then(async r => {
+            if (!r.ok) throw new Error('Weather HTTP ' + r.status);
+            return r.json();
+        });
+
+        const marinePromise = fetch(marineURL, {cache:'no-store'}).then(async r => {
+            if (!r.ok) throw new Error('Marine HTTP ' + r.status);
+            return r.json();
+        });
+
+        let weather = null;
+        let marine = null;
+
+        try {
+            weather = await weatherPromise;
+        } catch (e) {
+            console.warn('Open-Meteo tiempo no disponible:', e);
+        }
+
+        try {
+            marine = await marinePromise;
+        } catch (e) {
+            console.warn('Open-Meteo mar no disponible:', e);
+        }
+
+        const currentWeather = weather?.current || {};
+        const currentMarine = marine?.current || {};
+
+        /* TIEMPO / VIENTO */
+        const temperature = currentWeather.temperature_2m;
+        const wind = currentWeather.wind_speed_10m;
+        const windDegrees = currentWeather.wind_direction_10m;
+        const gusts = currentWeather.wind_gusts_10m;
+
+        const temperatureEl = document.getElementById('marine-temperature');
+        const windEl = document.getElementById('marine-wind');
+        const directionEl = document.getElementById('marine-direction');
+
+        if (temperatureEl) {
+            temperatureEl.textContent = temperature != null ? Math.round(temperature) : '—';
+        }
+        if (windEl) {
+            windEl.textContent = wind != null ? Math.round(wind) : '—';
+        }
+        if (directionEl) {
+            directionEl.textContent = windDegrees != null ? windDirectionCatalan(windDegrees) : '—';
+        }
+
+        /* MAR */
+        let wave = currentMarine.wave_height;
+        let wavePeriod = currentMarine.wave_period;
+        let seaTemperature = currentMarine.sea_surface_temperature;
+        let waveDirection = currentMarine.wave_direction;
+
+        /*
+         * Fallback: si el endpoint no entrega current, buscamos la hora actual
+         * en hourly. Esto evita mostrar "—" aunque la previsión esté disponible.
+         */
+        if (marine?.hourly?.time?.length) {
+            const now = new Date();
+            const localKey = new Intl.DateTimeFormat('sv-SE', {
+                timeZone:'Europe/Madrid',
+                year:'numeric', month:'2-digit', day:'2-digit',
+                hour:'2-digit', minute:'2-digit'
+            }).format(now).replace(' ', 'T');
+
+            let idx = marine.hourly.time.findIndex(t => t === localKey);
+            if (idx < 0) {
+                const hourKey = localKey.slice(0,13);
+                idx = marine.hourly.time.findIndex(t => t.slice(0,13) === hourKey);
+            }
+            if (idx < 0) idx = 0;
+
+            if (wave == null) wave = marine.hourly.wave_height?.[idx];
+            if (wavePeriod == null) wavePeriod = marine.hourly.wave_period?.[idx];
+            if (seaTemperature == null) seaTemperature = marine.hourly.sea_surface_temperature?.[idx];
+            if (waveDirection == null) waveDirection = marine.hourly.wave_direction?.[idx];
+        }
+
+        const waveEl = document.getElementById('marine-wave');
+        if (waveEl) waveEl.textContent = wave != null ? Number(wave).toFixed(1) : '—';
+
+        updateMarineExtraInfo(seaTemperature, wavePeriod, wave);
+
+        /*
+         * LOS FONDEOS SE ACTUALIZAN SIEMPRE QUE HAYA VIENTO.
+         * No exigimos que la API marina haya respondido.
+         */
+        if (windDegrees != null) {
+            updateAnchorageRecommendation(windDegrees, wind, wave);
+        } else {
+            updateAnchorageRecommendationUnavailable();
+        }
+
+        if (weather && marine) {
+            createMarineForecast(weather, marine);
+        } else if (weather) {
+            createMarineForecast(weather, null);
+        }
+
+        const nowText = new Date().toLocaleTimeString('ca-ES', {
+            hour:'2-digit', minute:'2-digit'
+        });
+
+        if (weather && marine) {
+            updateStamp('ACTUALITZAT A LES ' + nowText + ' · CANYET');
+        } else if (weather) {
+            updateStamp('VENT ACTUALITZAT A LES ' + nowText + ' · MAR EN ACTUALITZACIÓ');
+        } else if (marine) {
+            updateStamp('MAR ACTUALITZAT A LES ' + nowText + ' · VENT EN ACTUALITZACIÓ');
+        } else {
+            updateStamp('DADES TEMPORALMENT NO DISPONIBLES');
+        }
+
+    } catch (error) {
+        console.error('Mar i Temps:', error);
+        updateStamp('DADES TEMPORALMENT NO DISPONIBLES');
+    }
+}
+
+function updateAnchorageRecommendationUnavailable() {
+    const place = document.getElementById('anchorage-place');
+    const reason = document.getElementById('anchorage-reason');
+    const status = document.querySelector('.anchorage-status');
+    const box = document.getElementById('anchorage-recommendation');
+    if (!place || !reason || !status || !box) return;
+
+    place.textContent = 'Esperant dades de vent';
+    reason.textContent = 'No s’ha pogut obtenir el vent actual. La recomanació de fondeig es manté en espera.';
+    status.textContent = 'ACTUALITZANT';
+    box.classList.remove('anchorage-good', 'anchorage-watch', 'anchorage-limit');
+    box.classList.add('anchorage-watch');
+    updateAnchorageListAdvice(null, true);
+    updateAnchorageMapSelection(null);
+}
+
+/* EXTRA MAR */
+
+function updateMarineExtraInfo(
+    seaTemperature,
+    wavePeriod,
+    wave
+) {
+
+    const container =
+        document.getElementById(
+            "marine-extra-info"
+        );
+
+    const water =
+        seaTemperature !== undefined &&
+        seaTemperature !== null
+            ? seaTemperature.toFixed(1)
+            : "—";
+
+    const period =
+        wavePeriod !== undefined &&
+        wavePeriod !== null
+            ? wavePeriod.toFixed(1)
+            : "—";
+
+    const state =
+        seaState(wave);
+
+
+    container.innerHTML = `
+
+        <div class="marine-extra-item">
+
+            <span>🌊</span>
+
+            <div>
+
+                <small>
+                    TEMPERATURA DE L'AIGUA
+                </small>
+
+                <strong>
+                    ${water} °C
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="marine-extra-item">
+
+            <span>〰</span>
+
+            <div>
+
+                <small>
+                    PERÍODE DE L'ONA
+                </small>
+
+                <strong>
+                    ${period} s
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="marine-extra-item">
+
+            <span>◉</span>
+
+            <div>
+
+                <small>
+                    ESTAT ORIENTATIU
+                </small>
+
+                <strong>
+                    ${state}
+                </strong>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* PREVISIÓN */
+
+function createMarineForecast(
+    weather,
+    marine
+) {
+
+    const container =
+        document.getElementById(
+            "marine-forecast-grid"
+        );
+
+    container.innerHTML = "";
+
+    const weatherTimes =
+        weather.hourly?.time || [];
+
+    const marineTimes =
+        marine?.hourly?.time || [];
+
+    const now =
+        new Date();
+
+    let shown = 0;
+
+
+    for (
+        let i = 0;
+        i < weatherTimes.length;
+        i++
+    ) {
+
+        if (shown >= 12)
+            break;
+
+
+        const date =
+            new Date(
+                weatherTimes[i]
+            );
+
+
+        if (date < now)
+            continue;
+
+
+        const marineIndex =
+            marineTimes.indexOf(
+                weatherTimes[i]
+            );
+
+
+        if (marineIndex === -1) {
+            if (!marine) {
+                /* Forecast de vent continua encara que la API marina falli. */
+            } else {
+                continue;
+            }
+        }
+
+
+        const hour =
+            date.toLocaleTimeString(
+                "ca-ES",
+                {
+                    hour:"2-digit",
+                    minute:"2-digit"
+                }
+            );
+
+
+        const temperature =
+            weather.hourly.temperature_2m[i];
+
+        const wind =
+            weather.hourly.wind_speed_10m[i];
+
+        const windDegrees =
+            weather.hourly.wind_direction_10m[i];
+
+        const wave =
+            marine && marineIndex >= 0
+                ? marine.hourly.wave_height[marineIndex]
+                : null;
+
+        const period =
+            marine && marineIndex >= 0
+                ? marine.hourly.wave_period[marineIndex]
+                : null;
+
+
+        const card =
+            document.createElement(
+                "div"
+            );
+
+        card.className =
+            "marine-forecast-card";
+
+
+        card.innerHTML = `
+
+            <div class="marine-forecast-time">
+                ${hour}
+            </div>
+
+            <div>
+                🌊
+                ${wave != null ? wave.toFixed(1) : "—"}
+                m
+            </div>
+
+            <div>
+                💨
+                ${wind != null ? Math.round(wind) : "—"}
+                km/h
+            </div>
+
+            <div>
+                🧭
+                ${windDirectionShort(windDegrees)}
+            </div>
+
+            <div class="marine-forecast-temperature">
+                ${temperature != null ? Math.round(temperature) : "—"} °C
+            </div>
+
+            <div>
+                〰
+                ${period != null ? period.toFixed(1) : "—"} s
+            </div>
+
+        `;
+
+
+        container.appendChild(
+            card
+        );
+
+        shown++;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   INICIALIZACIÓN
+   ========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        const savedLanguage =
+            localStorage.getItem(
+                "clubLanguage"
+            ) || "ca";
+
+
+        changeLanguage(
+            savedLanguage
+        );
+
+
+        loadMarineWeather();
+
+        setTimeout(initAnchorageMap, 250);
+        document.querySelectorAll(".anchorage-item").forEach(item => {
+            item.addEventListener("click", () => focusAnchorageMap(item.dataset.anchorage));
+        });
+
+        /* Actualització periòdica de les condicions marines. */
+        setInterval(loadMarineWeather, 15 * 60 * 1000);
+
+
+        const pinInput =
+            document.getElementById(
+                "members-pin"
+            );
+
+
+        if (pinInput) {
+
+            pinInput.addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (
+                        event.key === "Enter"
+                    ) {
+
+                        checkMemberPin();
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<script>
+(function () {
+  const links = Array.from(document.querySelectorAll('.navigation a[href^="#"], .mobile-nav a[href^="#"]'));
+  const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  const observer = new IntersectionObserver(entries => {
+    const current = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!current) return;
+    links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current.target.id));
+  }, { rootMargin: '-24% 0px -58% 0px', threshold: [0, .15, .35, .6] });
+  sections.forEach(section => observer.observe(section));
+})();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+
+</html>
