@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061d2b">
+  <meta name="description" content="CANYET MAR · Estat del vent i la mar a Canyet, Rosamar.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="https://raw.githubusercontent.com/clubnauticcanyet/club-nautic-canyet/main/images/logo-canyet-original-ball.png">
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/clubnauticcanyet/club-nautic-canyet/main/images/logo-canyet-original-ball.png">
+  <title>CANYET MAR · Club Nàutic Canyet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="https://raw.githubusercontent.com/clubnauticcanyet/club-nautic-canyet/main/images/logo-canyet-original-ball.png" alt="Club Nàutic Canyet" onerror="this.style.display='none'">
+      <div><span>CLUB NÀUTIC CANYET</span><strong>CANYET <i>MAR</i></strong></div>
+    </div>
+    <div class="top-right"><span class="live-dot"></span><span id="statusText">CONNECTANT</span></div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">CANYET · ROSAMAR</p>
+      <h1>Abans de sortir,<br><em>consulta la mar.</em></h1>
+      <p class="intro-copy">Una lectura clara de les condicions del vent i l'onatge per planificar la navegació.</p>
+    </section>
+
+    <section class="decision panel" id="decision" aria-live="polite">
+      <div class="decision-head"><span class="eyebrow">VALORACIÓ ORIENTATIVA</span><span id="updated">Actualitzant dades…</span></div>
+      <div class="decision-main">
+        <div><div class="decision-label" id="decisionLabel">CONSULTANT</div><h2 id="decisionTitle">Llegint les condicions</h2><p id="decisionText">Carregant previsió meteorològica i marina.</p></div>
+        <div class="sea-mark" aria-hidden="true">≈</div>
+      </div>
+      <div class="caveat">Aquesta valoració és orientativa i no substitueix els avisos oficials, el criteri del patró ni la comprovació de les condicions reals.</div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><span class="eyebrow">01 / VENT</span><h2>El vent, primer.</h2></div>
+      <div class="metrics">
+        <article class="metric wind-card"><span>VENT ACTUAL</span><strong id="wind">—</strong><small>km/h</small></article>
+        <article class="metric"><span>DIRECCIÓ</span><strong id="direction">—</strong><small id="degrees">—</small></article>
+        <article class="metric"><span>RÀFEGUES</span><strong id="gust">—</strong><small>km/h</small></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><span class="eyebrow">02 / ESTAT DE LA MAR</span><h2>Onatge i mar de fons.</h2></div>
+      <div class="metrics">
+        <article class="metric"><span>ALÇADA D'ONA</span><strong id="wave">—</strong><small>metres</small></article>
+        <article class="metric"><span>DIRECCIÓ D'ONA</span><strong id="waveDir">—</strong><small id="waveDegrees">—</small></article>
+        <article class="metric"><span>PERÍODE</span><strong id="period">—</strong><small>segons</small></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><span class="eyebrow">03 / EVOLUCIÓ</span><h2>Les pròximes hores.</h2></div>
+      <div class="table-wrap panel"><table><thead><tr><th>HORA</th><th>VENT</th><th>RÀFEGUES</th><th>ONES</th><th>PERÍODE</th></tr></thead><tbody id="hourly"><tr><td colspan="5">Carregant previsió…</td></tr></tbody></table></div>
+      <p class="note">Consulta també les hores previstes per al trajecte de tornada. Les condicions poden canviar ràpidament.</p>
+    </section>
+
+    <section class="section return-panel panel">
+      <div><span class="eyebrow">04 / PLANIFICA EL RETORN</span><h2>No miris només l'anada.</h2><p>Revisa la previsió de vent i onatge a l'hora en què preveus tornar a port. Aquesta app mostra l'evolució horària perquè puguis valorar-la.</p></div>
+      <label>Hora aproximada de retorn <select id="returnHour"><option value="3">D'aquí a 3 hores</option><option value="5" selected>D'aquí a 5 hores</option><option value="7">D'aquí a 7 hores</option><option value="9">D'aquí a 9 hores</option><option value="12">D'aquí a 12 hores</option></select></label>
+      <div id="returnSummary" class="return-summary">Esperant dades…</div>
+    </section>
+
+    <footer>
+      <div class="footer-brand">CANYET <i>MAR</i></div>
+      <p>Dades meteorològiques i marines: Open-Meteo · Coordenades de Canyet, Rosamar.</p>
+      <p>Les previsions són estimacions de model. Comprova els avisos de Protecció Civil i els serveis marítims abans de navegar.</p>
+      <button id="refresh" type="button">ACTUALITZAR DADES ↻</button>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
