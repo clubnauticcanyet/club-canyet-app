@@ -109,3 +109,7 @@ footer{margin-top:25px}
 #plan .form{display:grid;grid-template-columns:1fr;gap:14px}
 #plan .form label{display:grid;gap:7px}
 #plan .form input,#plan .form select{width:100%;min-height:48px}
+
+.data-note{display:block;margin-top:8px;color:#77858b;font-size:.82rem;line-height:1.45}
+#planresult p{white-space:pre-line;line-height:1.55}
+#planresult strong{display:block;margin:10px 0}

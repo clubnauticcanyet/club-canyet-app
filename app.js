@@ -15,12 +15,20 @@ const CHECKS={
  en:['Forecast and official warnings checked','Sufficient fuel and reserve','Engine and cooling system checked','Batteries and electrical system checked','Life jackets for everyone on board','VHF or communication device working','Documents and required safety equipment','Someone knows my route and return time'],
  fr:['Prévisions et alertes officielles consultées','Carburant suffisant et réserve','Moteur et refroidissement vérifiés','Batteries et système électrique vérifiés','Gilets de sauvetage pour tous','VHF ou moyen de communication opérationnel','Documents et équipements obligatoires','Une personne connaît mon itinéraire et mon retour']
 };
-function tr(k){return T[currentLang]?.[k]||T.ca[k]||k}
+
+const EXTRA={
+ ca:{model_note:"Dades de previsió del model meteorològic, no mesures en directe.",select_date:"Selecciona la data de sortida.",missing_hour:"Falten dades horàries dins de l’interval. No es pot completar l’anàlisi.",trip_coverage:"S’han revisat les hores disponibles que cobreixen la sortida. Les condicions entre actualitzacions poden variar.",worst_hour:"Hora més desfavorable",worst_reason:"Factor determinant",risk_wind:"Vent",risk_gust:"Ratxes",risk_wave:"Onatge",no_threshold:"No s’assoleixen els llindars orientatius interns"},
+ es:{model_note:"Datos de previsión del modelo meteorológico, no mediciones en directo.",select_date:"Selecciona la fecha de salida.",missing_hour:"Faltan datos horarios dentro del intervalo. No se puede completar el análisis.",trip_coverage:"Se han revisado las horas disponibles que cubren la salida. Las condiciones entre actualizaciones pueden variar.",worst_hour:"Hora más desfavorable",worst_reason:"Factor determinante",risk_wind:"Viento",risk_gust:"Rachas",risk_wave:"Oleaje",no_threshold:"No se alcanzan los umbrales orientativos internos"},
+ en:{model_note:"Weather-model forecast data, not live observations.",select_date:"Select a departure date.",missing_hour:"Hourly data are missing within this interval. The analysis cannot be completed.",trip_coverage:"Available hourly forecast points covering the trip have been reviewed. Conditions between updates may vary.",worst_hour:"Most adverse hour",worst_reason:"Main contributing factor",risk_wind:"Wind",risk_gust:"Gusts",risk_wave:"Waves",no_threshold:"No internal indicative thresholds are reached"},
+ fr:{model_note:"Données de prévision du modèle météo, et non des mesures en direct.",select_date:"Sélectionnez la date de départ.",missing_hour:"Des données horaires manquent dans cet intervalle. L’analyse ne peut pas être complète.",trip_coverage:"Les prévisions horaires disponibles couvrant la sortie ont été examinées. Les conditions peuvent varier entre les mises à jour.",worst_hour:"Heure la plus défavorable",worst_reason:"Facteur déterminant",risk_wind:"Vent",risk_gust:"Rafales",risk_wave:"État de la mer",no_threshold:"Aucun seuil indicatif interne n’est atteint"}
+};
+
+function tr(k){return EXTRA[currentLang]?.[k]||T[currentLang]?.[k]||EXTRA.ca[k]||T.ca[k]||k}
 function setLanguage(lang){
  currentLang=T[lang]?lang:'ca';localStorage.setItem('canyetLanguage',currentLang);
  document.documentElement.lang=currentLang;
- document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(T[currentLang][k])el.textContent=tr(k)});
- document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.dataset.i18nPlaceholder;if(T[currentLang][k])el.placeholder=tr(k)});
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(tr(k)!==k)el.textContent=tr(k)});
+ document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.dataset.i18nPlaceholder;if(tr(k)!==k)el.placeholder=tr(k)});
  const selector=$('language');if(selector)selector.value=currentLang;
  renderChecklist();
  if(W&&M)renderWeather();
@@ -59,36 +67,46 @@ async function loadWeather(){
  }
 }
 
-// Join weather and marine series by their actual timestamp, never by array position.
+// Hourly weather and marine values are paired by their actual timestamp.
 function getForecastRecords(){
  if(!W?.hourly?.time||!M?.hourly?.time)return [];
  const marineIndex=new Map(M.hourly.time.map((t,i)=>[t,i]));
- const now=Date.now();
  return W.hourly.time.map((t,i)=>{
-   const mi=marineIndex.get(t);
-   if(mi===undefined)return null;
-   const wave=M.hourly.wave_height?.[mi], period=M.hourly.wave_period?.[mi];
-   const wind=W.hourly.wind_speed_10m?.[i], gust=W.hourly.wind_gusts_10m?.[i];
-   if([wave,period,wind,gust].some(v=>v===undefined||v===null||!Number.isFinite(Number(v))))return null;
-   return {time:t,wind:Number(wind),gust:Number(gust),wave:Number(wave),period:Number(period)};
- }).filter(r=>r&&new Date(r.time).getTime()>=now-30*60*1000);
+  const mi=marineIndex.get(t); if(mi===undefined)return null;
+  const values={wind:W.hourly.wind_speed_10m?.[i],gust:W.hourly.wind_gusts_10m?.[i],wave:M.hourly.wave_height?.[mi],period:M.hourly.wave_period?.[mi]};
+  if(Object.values(values).some(v=>v===undefined||v===null||!Number.isFinite(Number(v))))return null;
+  return {time:t,...Object.fromEntries(Object.entries(values).map(([k,v])=>[k,Number(v)]))};
+ }).filter(Boolean).sort((a,b)=>new Date(a.time)-new Date(b.time));
 }
-function getForecastAt(date){
- const records=getForecastRecords();
- if(!records.length)return null;
- const target=date.getTime();
- let best=null,delta=Infinity;
+function localDateTime(dateValue,timeValue){
+ const [y,mo,d]=dateValue.split('-').map(Number),[h,mi]=timeValue.split(':').map(Number);
+ return new Date(y,mo-1,d,h,mi,0,0);
+}
+function getForecastBounds(departure,back){
+ const records=getForecastRecords(),startMs=departure.getTime(),endMs=back.getTime();
+ let before=null,after=null;
  for(const r of records){
-   const d=Math.abs(new Date(r.time).getTime()-target);
-   if(d<delta){delta=d;best=r;}
+  const t=new Date(r.time).getTime();
+  if(t<=startMs)before=r;
+  if(t>=endMs&&!after)after=r;
  }
- // Hourly model data is only a nearby estimate; reject if more than 35 min away.
- return delta<=35*60*1000?best:null;
+ if(!before||!after)return null;
+ if(startMs-new Date(before.time).getTime()>60*60*1000)return null;
+ if(new Date(after.time).getTime()-endMs>60*60*1000)return null;
+ const from=new Date(before.time).getTime(),to=new Date(after.time).getTime();
+ const points=records.filter(r=>{const t=new Date(r.time).getTime();return t>=from&&t<=to;});
+ if(!points.length)return null;
+ for(let i=1;i<points.length;i++)if((new Date(points[i].time)-new Date(points[i-1].time))/3600000>1.01)return null;
+ return {first:before,last:after,points};
 }
 function riskLevel(x){
  if(x.wind>=25||x.gust>=35||x.wave>=1.2)return 2;
  if(x.wind>=15||x.gust>=22||x.wave>=.7||(x.wave>=.5&&x.period>=8))return 1;
  return 0;
+}
+function riskScore(x){return Math.max(x.wind/25,x.gust/35,x.wave/1.2,x.wind/15,x.gust/22,x.wave/.7,(x.wave>=.5&&x.period>=8)?1:0)}
+function worstFactor(x){
+ return [{key:'risk_wind',score:x.wind/15,value:x.wind,unit:' km/h'},{key:'risk_gust',score:x.gust/22,value:x.gust,unit:' km/h'},{key:'risk_wave',score:x.wave/.7,value:x.wave,unit:' m'}].sort((a,b)=>b.score-a.score)[0];
 }
 function renderWeather(){
  const c=W.current,m=M.current,wind=Number(c.wind_speed_10m),gust=Number(c.wind_gusts_10m),wave=Number(m.wave_height),period=Number(m.wave_period);
@@ -100,7 +118,7 @@ function renderWeather(){
  const strong=document.createElement('strong');strong.textContent=title;const span=document.createElement('span');span.textContent=msg;$('decision').append(strong,span);
  $('wind').textContent=num(wind)+' km/h';$('direction').textContent=direction(c.wind_direction_10m);$('gust').textContent=num(gust)+' km/h';$('wave').textContent=num(wave,1)+' m';$('period').textContent=num(period,1)+' s';
  const summary={ca:`Vent ${num(wind)} km/h de ${direction(c.wind_direction_10m)}, ratxes ${num(gust)} km/h i onatge ${num(wave,1)} m.`,es:`Viento ${num(wind)} km/h de ${direction(c.wind_direction_10m)}, rachas ${num(gust)} km/h y oleaje ${num(wave,1)} m.`,en:`Wind ${num(wind)} km/h from ${direction(c.wind_direction_10m)}, gusts ${num(gust)} km/h and waves ${num(wave,1)} m.`,fr:`Vent ${num(wind)} km/h de ${direction(c.wind_direction_10m)}, rafales ${num(gust)} km/h et vagues de ${num(wave,1)} m.`};
- $('summary').textContent=summary[currentLang];$('updated').textContent=({ca:'Actualitzat ',es:'Actualizado ',en:'Updated ',fr:'Mis à jour '})[currentLang]+timeLabel(c.time);
+ $('summary').textContent=summary[currentLang];$('updated').textContent=({ca:'Consulta ',es:'Consulta ',en:'Retrieved ',fr:'Consulté '})[currentLang]+timeLabel(new Date().toISOString());
 
  const records=getForecastRecords();
  $('hours').innerHTML=records.slice(0,18).map(r=>`<tr><td>${timeLabel(r.time)}</td><td>${num(r.wind)} km/h</td><td>${num(r.gust)} km/h</td><td>${num(r.wave,1)} m</td><td>${num(r.period,1)} s</td></tr>`).join('')||`<tr><td colspan="5">${tr('no_forecast_data')}</td></tr>`;
@@ -111,44 +129,32 @@ function renderWeather(){
 $('refresh')?.addEventListener('click',loadWeather);
 $('analyse')?.addEventListener('click',()=>{
  if(!W||!M){$('planresult').textContent=tr('waiting_weather');return}
- const dateValue=$('departureDate')?.value;
- const timeValue=$('departure').value;
- const dur=Number($('duration').value);
- if(!dateValue||!timeValue){$('planresult').textContent=tr('select_time');return}
- const departure=new Date(`${dateValue}T${timeValue}:00`);
- if(!Number.isFinite(departure.getTime()))return;
- if(departure.getTime()<Date.now()-5*60*1000){
-  $('planresult').textContent=tr('past_departure');return;
- }
- const back=new Date(departure.getTime()+dur*3600000);
- const start=getForecastAt(departure),finish=getForecastAt(back);
- if(!start||!finish){
-  $('planresult').textContent=tr('interval_unavailable');return;
- }
- // Evaluate every hourly point in the whole trip, not just departure and return.
- const records=getForecastRecords();
- const interval=records.filter(r=>{
-  const t=new Date(r.time).getTime();
-  return t>=departure.getTime()&&t<=back.getTime();
- });
- if(!interval.length){
-  $('planresult').textContent=tr('interval_unavailable');return;
- }
- const worst=interval.reduce((a,b)=>riskLevel(b)>riskLevel(a)?b:a,interval[0]);
- const level=Math.max(...interval.map(riskLevel));
+ const dateValue=$('departureDate')?.value,timeValue=$('departure')?.value,dur=Number($('duration').value);
+ if(!dateValue){$('planresult').textContent=tr('select_date');return}
+ if(!timeValue||!Number.isFinite(dur)||dur<=0){$('planresult').textContent=tr('select_time');return}
+ const departure=localDateTime(dateValue,timeValue);
+ if(departure.getTime()<Date.now()-5*60*1000){$('planresult').textContent=tr('past_departure');return}
+ const back=new Date(departure.getTime()+dur*3600000),trip=getForecastBounds(departure,back);
+ if(!trip){$('planresult').textContent=tr('missing_hour');return}
+ const {points,first,last}=trip,level=Math.max(...points.map(riskLevel));
+ const worst=points.reduce((a,b)=>riskScore(b)>riskScore(a)?b:a,points[0]),factor=worstFactor(worst);
  const labels=[
-  {ca:'CAP LLINDAR ORIENTATIU SUPERAT',es:'NINGÚN UMBRAL ORIENTATIVO SUPERADO',en:'NO INDICATIVE THRESHOLD EXCEEDED',fr:'AUCUN SEUIL INDICATIF DÉPASSÉ'},
+  {ca:'NO S’ASSOLEIXEN ELS LLINDARS ORIENTATIUS',es:'NO SE ALCANZAN LOS UMBRALES ORIENTATIVOS',en:'NO INDICATIVE THRESHOLDS REACHED',fr:'AUCUN SEUIL INDICATIF ATTEINT'},
   {ca:'PRECAUCIÓ DURANT L’INTERVAL',es:'PRECAUCIÓN DURANTE EL INTERVALO',en:'CAUTION DURING THE TRIP',fr:'PRUDENCE PENDANT LA SORTIE'},
   {ca:'NO ES RECOMANA SORTIR',es:'NO SE RECOMIENDA SALIR',en:'DEPARTURE NOT RECOMMENDED',fr:'SORTIE NON RECOMMANDÉE'}
  ];
- const dateText=departure.toLocaleDateString(currentLang==='en'?'en-GB':currentLang==='fr'?'fr-FR':currentLang==='es'?'es-ES':'ca-ES');
- const stamp=d=>d.toLocaleTimeString(currentLang==='en'?'en-GB':currentLang==='fr'?'fr-FR':currentLang==='es'?'es-ES':'ca-ES',{hour:'2-digit',minute:'2-digit'});
+ const locale={ca:'ca-ES',es:'es-ES',en:'en-GB',fr:'fr-FR'}[currentLang],stamp=d=>d.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
  const detail=x=>`${tr('wind')}: ${num(x.wind)} km/h · ${tr('gusts')}: ${num(x.gust)} km/h · ${tr('waves')}: ${num(x.wave,1)} m · ${tr('period')}: ${num(x.period,1)} s`;
- const heading={ca:'Sortida',es:'Salida',en:'Departure',fr:'Départ'}[currentLang];
- const returnHeading={ca:'Retorn',es:'Regreso',en:'Return',fr:'Retour'}[currentLang];
- const worstHeading={ca:'Pitjor valor horari previst',es:'Peor valor horario previsto',en:'Highest hourly forecast during trip',fr:'Valeurs horaires les plus défavorables'}[currentLang];
- const caveat={ca:'Comparació basada en hores previstas disponibles. Les condicions reals poden variar; no és una garantia de seguretat.',es:'Comparación basada en las horas previstas disponibles. Las condiciones reales pueden variar; no es una garantía de seguridad.',en:'Comparison uses available hourly forecast points. Actual conditions may differ; this is not a safety guarantee.',fr:'Comparaison basée sur les prévisions horaires disponibles. Les conditions réelles peuvent varier ; ce n’est pas une garantie de sécurité.'}[currentLang];
- $('planresult').innerHTML=`<b>${dateText}</b><p><b>${heading} ${stamp(departure)}</b><br>${detail(start)}</p><p><b>${returnHeading} ${stamp(back)}</b><br>${detail(finish)}</p><p><b>${worstHeading}</b><br>${stamp(new Date(worst.time))} · ${detail(worst)}</p><strong>${labels[level][currentLang]}</strong><p>${caveat}</p>`;
+ const heading={ca:'Sortida',es:'Salida',en:'Departure',fr:'Départ'}[currentLang],returnHeading={ca:'Retorn',es:'Regreso',en:'Return',fr:'Retour'}[currentLang];
+ const result=$('planresult');result.replaceChildren();
+ const add=(tag,txt)=>{const el=document.createElement(tag);el.textContent=txt;result.append(el)};
+ add('strong',departure.toLocaleDateString(locale));
+ add('p',`${heading} ${stamp(departure)}\n${detail(first)}`);
+ add('p',`${returnHeading} ${stamp(back)}\n${detail(last)}`);
+ add('p',`${tr('worst_hour')}: ${stamp(new Date(worst.time))}\n${detail(worst)}\n${tr('worst_reason')}: ${tr(factor.key)} (${num(factor.value,1)}${factor.unit})`);
+ add('strong',labels[level][currentLang]);
+ add('p',tr('trip_coverage'));
+ add('small',tr('model_note'));
 });
 $('locate')?.addEventListener('click',()=>{
  const out=$('gpsresult');out.textContent='';
@@ -173,8 +179,9 @@ function renderChecklist(){
  container.innerHTML=CHECKS[currentLang].map((label,i)=>`<label class="check"><input type="checkbox" data-check="${i}"><span>${label}</span></label>`).join('');
 }
 $('reset')?.addEventListener('click',()=>$('checks').querySelectorAll('input').forEach(x=>x.checked=false));
-$('logdate').value=new Date().toISOString().slice(0,10);
-if($('departureDate'))$('departureDate').value=new Date().toISOString().slice(0,10);
+function localDateInputValue(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+$('logdate').value=localDateInputValue();
+if($('departureDate'))$('departureDate').value=localDateInputValue();
 function readLogs(){
  let entries=[];try{entries=JSON.parse(localStorage.getItem('canyetLogs')||'[]')}catch{}
  const container=$('logs');container.replaceChildren();
