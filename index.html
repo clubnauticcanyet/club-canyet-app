@@ -10,11 +10,11 @@
 <header class="site-header">
   <img class="club-logo" src="logo-original-bola.png" alt="Logo Club Nàutic Canyet">
   <div class="brand"><strong data-i18n="club">CLUB NÀUTIC CANYET</strong><span data-i18n="official">Aplicació oficial del club</span><b>CANYET MAR</b></div>
-  <label class="language"><span class="sr-only" data-i18n="language">Idioma</span><select id="language" aria-label="Language"><option value="ca">CAT</option><option value="es">CAST</option><option value="en">ENG</option><option value="fr">FRA</option></select></label>
+  <label class="language"><span class="language-label" data-i18n="language">Idioma</span><select id="language" aria-label="Language"><option value="ca">CAT</option><option value="es">CAST</option><option value="en">ENG</option><option value="fr">FRA</option></select></label>
   <small id="updated">—</small>
 </header>
 <main>
-<section class="intro"><small>CANYET · ROSAMAR · COSTA BRAVA</small><h1 data-i18n="headline">El mar, abans de sortir.</h1><p data-i18n="subheadline">Informació per planificar la teva navegació costanera a motor.</p></section>
+<section id="dashboard-page" class="page active"><section class="intro"><small>CANYET · ROSAMAR · COSTA BRAVA</small><h1 data-i18n="headline">El mar, abans de sortir.</h1><p data-i18n="subheadline">Informació per planificar la teva navegació costanera a motor.</p></section>
 <section class="dashboard" aria-label="Menú principal">
 <a class="dash-card" href="#live" data-target="live"><span class="dash-icon">◉</span><strong data-i18n="dash_live">EL MAR AHORA</strong><small data-i18n="dash_live_sub">Viento, oleaje y estado actual</small></a>
 <a class="dash-card" href="#decision" data-target="decision"><span class="dash-icon">⚑</span><strong data-i18n="dash_decision">¿SALGO O NO SALGO?</strong><small data-i18n="dash_decision_sub">Valoración y explicación de alertas</small></a>
@@ -23,9 +23,9 @@
 <a class="dash-card" href="#gps" data-target="gps" data-page-target="gps"><span class="dash-icon">⌖</span><strong data-i18n="dash_gps">GPS Y POSICIÓN</strong><small data-i18n="dash_gps_sub">Ubicación y coordenadas</small></a>
 <a class="dash-card" href="#safety" data-target="safety" data-page-target="safety"><span class="dash-icon">＋</span><strong data-i18n="dash_safety">SEGURIDAD</strong><small data-i18n="dash_safety_sub">Emergencias y checklist</small></a>
 <a class="dash-card" href="#diary" data-target="diary" data-page-target="diary"><span class="dash-icon">▤</span><strong data-i18n="dash_diary">MI DIARIO DE MAR</strong><small data-i18n="dash_diary_sub">Historial de navegaciones</small></a>
-</section>
-<nav><button class="active" data-page="home" data-i18n="tab_home">Inici</button><button data-page="forecast" data-i18n="tab_forecast">Previsió avançada</button><button data-page="plan" data-i18n="tab_plan">Planificar sortida</button><button data-page="gps" data-i18n="dash_gps">GPS i posició</button><button data-page="safety" data-i18n="tab_safety">Seguretat</button><button data-page="diary" data-i18n="tab_diary">Diari</button></nav>
-<section id="home" class="page active"><div class="heading"><div><small data-i18n="indicative">VALORACIÓ ORIENTATIVA</small><h2 data-i18n="go_sea">Surto al mar?</h2></div><button id="refresh" aria-label="Refresh">↻</button></div>
+</section></section>
+<nav><button data-page="home" data-i18n="tab_home">Inici</button><button data-page="forecast" data-i18n="tab_forecast">Previsió avançada</button><button data-page="plan" data-i18n="tab_plan">Planificar sortida</button><button data-page="gps" data-i18n="dash_gps">GPS i posició</button><button data-page="safety" data-i18n="tab_safety">Seguretat</button><button data-page="diary" data-i18n="tab_diary">Diari</button></nav>
+<section id="home" class="page"><div class="heading"><div><small data-i18n="indicative">VALORACIÓ ORIENTATIVA</small><h2 data-i18n="go_sea">Surto al mar?</h2></div><button id="refresh" aria-label="Refresh" title="Refresh">↻</button></div>
 <div id="decision" class="decision"><strong data-i18n="loading_conditions">Consultant les condicions…</strong><span data-i18n="waiting_weather">Esperant dades meteorològiques.</span></div>
 <div class="metrics" id="live">
 <div class="metric"><small data-i18n="wind">VENT</small><strong id="wind">—</strong><span id="direction">—</span></div>

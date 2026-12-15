@@ -52,3 +52,55 @@
  .dash-card strong{font-size:13px;letter-spacing:.8px}
  .dash-card small{font-size:11px}
 }
+
+/* CANYET MAR — acabat visual i navegació */
+html{scroll-behavior:smooth}
+.site-header{position:relative;z-index:2;box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.language{display:flex;align-items:center;gap:8px;color:#d7e0e4;font-size:12px}
+.language-label{font-weight:600;letter-spacing:.4px}
+.dashboard{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px auto 28px;padding:0 16px}
+.dash-card,.dash-card:visited{display:flex!important;text-decoration:none!important;color:var(--navy)!important}
+.dash-card strong,.dash-card small{width:100%;text-decoration:none!important}
+.dash-card strong{font-size:clamp(13px,1.6vw,16px);line-height:1.35}
+.dash-card small{font-size:13px;line-height:1.5}
+.dash-card .dash-icon{box-shadow:0 4px 12px rgba(6,29,43,.12)}
+nav{position:sticky;top:0;z-index:5;padding-top:10px;padding-bottom:10px;background:rgba(244,243,239,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(6,29,43,.06)}
+nav button{font-size:12px;padding:11px 16px}
+.page{min-height:42vh}
+.card,.metric,.decision{box-shadow:0 5px 22px rgba(6,29,43,.035)}
+.decision{padding:20px;border-radius:18px}
+.decision strong{line-height:1.35}
+.metric{border-radius:18px;padding:18px}
+.metric strong{font-size:clamp(25px,4vw,32px)}
+.forecast-chart{width:100%;overflow-x:auto;margin:18px 0 8px}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;min-width:520px;height:150px;padding:12px 4px 0;border-bottom:1px solid var(--line)}
+.chart-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:28px}
+.chart-col span{font-size:10px;color:var(--muted)}
+.chart-col i{display:block;width:70%;min-height:4px;background:linear-gradient(180deg,#c5a059,#0b3547);border-radius:7px 7px 2px 2px}
+.chart-col small{font-size:10px;color:var(--muted)}
+.gps-coordinate{display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px 0}
+.gps-coordinate b{color:var(--navy)}
+.gps-coordinate span{font-variant-numeric:tabular-nums;font-weight:700}
+.gps-coordinate small,.gps-coordinate a{grid-column:1/-1}
+.gps-coordinate a{display:inline-block;margin-top:8px}
+#gpsresult{margin-top:12px;overflow-wrap:anywhere}
+#locate{padding:14px 18px;border:0;border-radius:12px;background:var(--navy);color:white;font-weight:700}
+.check{align-items:center;line-height:1.45}
+.check span{flex:1}
+.intro{padding-top:38px;padding-bottom:18px}
+.intro p{font-size:17px;line-height:1.6;max-width:620px}
+footer{margin-top:25px}
+@media(max-width:600px){
+ .dashboard{padding:0 12px;gap:12px}
+ .dash-card{min-height:154px;padding:17px 15px;border-radius:18px}
+ .dash-card .dash-icon{width:46px;height:46px;flex-basis:46px}
+ .dash-card strong{font-size:13px;letter-spacing:.7px}
+ .dash-card small{font-size:11px}
+ nav{margin-bottom:18px}
+ .language-label{display:none}
+ .site-header{grid-template-columns:68px minmax(0,1fr);grid-template-areas:'logo brand' 'updated lang'}
+ .site-header .language{grid-area:lang;justify-self:end}
+ .site-header #updated{grid-area:updated}
+ .intro{padding:28px 16px 14px}
+}
+@media(max-width:360px){.dash-card{min-height:142px;padding:14px 12px}.dash-card strong{font-size:12px}}
